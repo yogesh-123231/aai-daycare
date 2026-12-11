@@ -4,6 +4,7 @@
 import { Baloo_2, Mukta } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import DonateModal from "@/components/DonateModal";
 import MotionProvider from "@/components/motion/MotionProvider";
 import "./globals.css";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
           <Navbar />
           <main>{children}</main>
           <Footer />
+          <DonateModal />
         </MotionProvider>
       </body>
     </html>
