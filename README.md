@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Aai Day Care website
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router, JavaScript), Tailwind CSS v4, Motion.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Folder | Holds |
+|---|---|
+| `src/app/` | Pages. Each folder is a URL. `page.js` only arranges components. |
+| `src/components/layout/` | Navbar, menus, footer |
+| `src/components/home/` | One file per Home page section |
+| `src/components/motion/` | Shared animations |
+| `src/components/ui/` | Pieces used by more than one section |
+| `src/data/` | Text, menu links and photo paths |
+| `src/lib/` | Small helper functions |
+| `public/media/` | Photos and videos from the old site (keep paths unchanged) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Building a page (example: `/about/team`)
 
-## Learn More
+1. Put its text in `src/data/about.js`.
+2. Make its sections in `src/components/about/`, for example `TeamGrid.js`.
+3. In `src/app/about/team/page.js`, replace `PagePlaceholder` with those sections.
 
-To learn more about Next.js, take a look at the following resources:
+A new URL also needs an entry in `src/data/navigation.js`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Conventions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Component files: `PascalCase.js`. URL folders: `lowercase-with-dashes`.
+- Every file starts with a comment saying what it is and where it is used.
+- Add `"use client"` only to components that use state, effects or animation hooks.
+- A component used by one section stays in that section's folder; shared ones move to `ui/`.
 
-## Deploy on Vercel
+## Before launch
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Confirm facts, phone numbers and any bank or UPI details with the trust. Never copy payment details from the old website.

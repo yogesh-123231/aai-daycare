@@ -1,26 +1,78 @@
+/* Global styles: theme colours from the logo and shared classes (wrap, btn, heading). Loaded in layout.js. */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Colours taken from the logo */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-violet: #7e1d7c;
+  --color-violet-dark: #4f1150;
+  --color-blue: #0668b7;
+  --color-sun: #f8ed03;
+  --color-mist: #f7f3fa;
+  --color-ink: #26222e;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-head);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.0625rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head), sans-serif;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5 bg-violet text-white hover:bg-violet-dark;
+}
+
+@utility btn-outline {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5 border-2 border-blue text-blue hover:bg-blue hover:text-white;
+}
+
+/* Shared section spacing, in viewport units so every screen breathes the same. */
+@utility section {
+  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+@utility section-tight {
+  padding-top: clamp(2rem, 4.5vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+@utility heading {
+  @apply font-display font-bold leading-tight text-violet-dark;
+  font-size: clamp(2rem, 2.8vw + 1rem, 2.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
 }
