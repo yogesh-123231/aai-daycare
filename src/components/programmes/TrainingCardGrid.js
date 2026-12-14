@@ -25,20 +25,22 @@ export default function TrainingCardGrid({ items = [] }) {
             >
               {/* Photo filling top, shrinking on hover/focus/tap */}
               <div
-                className={`absolute inset-x-0 top-0 overflow-hidden rounded-br-[88px] transition-[bottom] duration-500 ease-[cubic-bezier(.4,0,.2,1)] motion-reduce:transition-none ${
+                className={`absolute inset-x-0 top-0 overflow-hidden rounded-br-[88px] bg-gradient-to-br from-violet to-blue transition-[bottom] duration-500 ease-[cubic-bezier(.4,0,.2,1)] motion-reduce:transition-none ${
                   isOpen
                     ? "bottom-[262px]"
                     : "bottom-[118px] group-hover:bottom-[262px] group-focus-within:bottom-[262px]"
                 }`}
               >
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 95vw"
-                  className="object-cover"
-                />
+                {item.photo && (
+                  <Image
+                    src={item.photo}
+                    alt={item.title}
+                    fill
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 95vw"
+                    className="object-cover"
+                  />
+                )}
                 <span className="absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-base font-bold text-white shadow-md">
                   {item.number}
                 </span>

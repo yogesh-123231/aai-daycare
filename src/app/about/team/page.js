@@ -9,8 +9,18 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
 import { teamMembers } from "@/data/team";
+import { teamPhotos } from "@/data/teamPhotos";
 
 export const metadata = { title: "Our team" };
+
+function initials(name) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+}
 
 export default function AboutTeamPage() {
   const leadership = teamMembers.filter((t) => t.group === "leadership");
@@ -36,32 +46,41 @@ export default function AboutTeamPage() {
         />
 
         <ul className="mt-[clamp(2.25rem,4.5vw,3.5rem)] grid gap-[clamp(2rem,3.5vw,3rem)] md:grid-cols-3">
-          {leadership.map((person, i) => (
-            <li key={person.name} className="text-center">
-              <Reveal from="up" delay={i * 0.08}>
-                <div className="relative mx-auto h-[clamp(11rem,16vw,14.5rem)] w-[clamp(11rem,16vw,14.5rem)]">
-                  <div
-                    aria-hidden="true"
-                    className="absolute -bottom-1 -left-1 h-14 w-14 rounded-full bg-sun"
-                  />
-                  <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-white bg-mist shadow-lg">
-                    <Image
-                      src={person.photo}
-                      alt={person.name}
-                      fill
-                      loading="lazy"
-                      sizes="(min-width: 768px) 20vw, 60vw"
-                      className="object-cover object-top"
+          {leadership.map((person, i) => {
+            const photo = teamPhotos[person.name];
+            return (
+              <li key={person.name} className="text-center">
+                <Reveal from="up" delay={i * 0.08}>
+                  <div className="relative mx-auto h-[clamp(11rem,16vw,14.5rem)] w-[clamp(11rem,16vw,14.5rem)]">
+                    <div
+                      aria-hidden="true"
+                      className="absolute -bottom-1 -left-1 h-14 w-14 rounded-full bg-sun"
                     />
+                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-4 border-white bg-mist shadow-lg">
+                      {photo ? (
+                        <Image
+                          src={photo}
+                          alt={person.name}
+                          fill
+                          loading="lazy"
+                          sizes="(min-width: 768px) 20vw, 60vw"
+                          className="object-cover object-top"
+                        />
+                      ) : (
+                        <span className="font-display text-3xl font-bold text-violet">
+                          {initials(person.name)}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <h3 className="mt-4 font-display text-xl font-bold text-violet-dark">
-                  {person.name}
-                </h3>
-                <p className="mt-1 text-sm font-semibold text-blue">{person.role}</p>
-              </Reveal>
-            </li>
-          ))}
+                  <h3 className="mt-4 font-display text-xl font-bold text-violet-dark">
+                    {person.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-semibold text-blue">{person.role}</p>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </Section>
 
@@ -77,32 +96,41 @@ export default function AboutTeamPage() {
         <h2 className="heading mt-1 text-violet">Teachers, therapists and staff</h2>
 
         <ul className="mt-[clamp(2rem,4vw,3rem)] grid gap-x-[clamp(1.25rem,2.5vw,2.25rem)] gap-y-[clamp(2rem,3.5vw,3rem)] sm:grid-cols-2 lg:grid-cols-4">
-          {staff.map((person, i) => (
-            <li key={person.name} className="text-center">
-              <Reveal from="up" delay={i * 0.05}>
-                <div className="relative mx-auto h-36 w-36">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 scale-105 rounded-[45%_55%_60%_40%/55%_45%_55%_45%] bg-violet"
-                  />
-                  <div className="relative h-full w-full overflow-hidden rounded-full">
-                    <Image
-                      src={person.photo}
-                      alt={person.name}
-                      fill
-                      loading="lazy"
-                      sizes="144px"
-                      className="object-cover object-top"
+          {staff.map((person, i) => {
+            const photo = teamPhotos[person.name];
+            return (
+              <li key={person.name} className="text-center">
+                <Reveal from="up" delay={i * 0.05}>
+                  <div className="relative mx-auto h-36 w-36">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 scale-105 rounded-[45%_55%_60%_40%/55%_45%_55%_45%] bg-violet"
                     />
+                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-mist">
+                      {photo ? (
+                        <Image
+                          src={photo}
+                          alt={person.name}
+                          fill
+                          loading="lazy"
+                          sizes="144px"
+                          className="object-cover object-top"
+                        />
+                      ) : (
+                        <span className="font-display text-2xl font-bold text-violet">
+                          {initials(person.name)}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <p className="mt-4 text-xs font-medium text-ink/65">{person.role}</p>
-                <h3 className="mt-0.5 font-display text-base font-bold text-ink">
-                  {person.name}
-                </h3>
-              </Reveal>
-            </li>
-          ))}
+                  <p className="mt-4 text-xs font-medium text-ink/65">{person.role}</p>
+                  <h3 className="mt-0.5 font-display text-base font-bold text-ink">
+                    {person.name}
+                  </h3>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

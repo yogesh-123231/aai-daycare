@@ -1,14 +1,11 @@
 /**
- * Content data for the Admission page (/programmes/admission).
+ * Data for the Admission page (/programmes/admission).
  * Used in: src/app/programmes/admission/page.js
  */
-const m = "/media";
-
 export const admissionData = {
   banner: {
     label: "Programmes",
     title: "How to join Aai",
-    image: `${m}/2025/05/home-5.jpg`,
   },
   intro: {
     title: "Admission is simple and supportive",
@@ -42,12 +39,12 @@ export const admissionData = {
     },
   ],
   afterStepsRow1: [
-    { src: `${m}/2025/05/home-5.jpg`, caption: "We observe your child" },
-    { src: `${m}/2020/09/other1.jpg`, caption: "A visit to the child's home" },
-    { src: `${m}/2020/09/teacher1.jpg`, caption: "Assessment" },
+    { photo: null, iconKey: "search", caption: "We observe your child" },
+    { photo: null, iconKey: "house", caption: "A visit to the child's home" },
+    { photo: null, iconKey: "clipboard", caption: "Assessment" },
   ],
   afterStepsRow2: [
-    { src: `${m}/2020/09/annual1.jpg`, caption: "An Individual Education Program" },
-    { src: `${m}/2020/09/annual11-scaled.jpg`, caption: "Review every 3 months" },
+    { photo: null, iconKey: "book", caption: "An Individual Education Program" },
+    { photo: null, iconKey: "calendar", caption: "Review every 3 months" },
   ],
 };

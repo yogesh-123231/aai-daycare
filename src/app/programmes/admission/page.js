@@ -2,18 +2,24 @@
  * Admission page (URL: /programmes/admission).
  * Content: src/data/admission.js
  */
-import Image from "next/image";
 import {
   LuFileHeart,
   LuBrain,
   LuGraduationCap,
   LuFileText,
   LuUsers,
+  LuSearch,
+  LuHouse,
+  LuClipboardList,
+  LuBookOpen,
+  LuCalendar,
+  LuPhone,
 } from "@/lib/icons";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import AdmissionForm from "@/components/programmes/AdmissionForm";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
@@ -22,6 +28,14 @@ import { site } from "@/data/site";
 import { telLink } from "@/lib/links";
 
 export const metadata = { title: "Admission" };
+
+const afterIcons = {
+  search: LuSearch,
+  house: LuHouse,
+  clipboard: LuClipboardList,
+  book: LuBookOpen,
+  calendar: LuCalendar,
+};
 
 export default function ProgrammesAdmissionPage() {
   return (
@@ -73,9 +87,10 @@ export default function ProgrammesAdmissionPage() {
                   Call{" "}
                   <a
                     href={telLink(site.phones[0])}
-                    className="font-bold text-sun underline underline-offset-4"
+                    className="inline-flex items-center gap-1 font-bold text-sun underline underline-offset-4"
                   >
-                    {site.phones[0]}
+                    <LuPhone className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{site.phones[0]}</span>
                   </a>{" "}
                   and we will guide you.
                 </p>
@@ -92,15 +107,13 @@ export default function ProgrammesAdmissionPage() {
           {admissionData.afterStepsRow1.map((item) => (
             <div
               key={item.caption}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist shadow-md"
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md"
             >
-              <Image
-                src={item.src}
+              <PhotoPlaceholder
+                src={item.photo}
                 alt={item.caption}
-                fill
-                loading="lazy"
+                icon={afterIcons[item.iconKey]}
                 sizes="(min-width: 1024px) 30vw, 90vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
               />
               <div
                 aria-hidden="true"
@@ -117,15 +130,13 @@ export default function ProgrammesAdmissionPage() {
           {admissionData.afterStepsRow2.map((item) => (
             <div
               key={item.caption}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist shadow-md"
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md"
             >
-              <Image
-                src={item.src}
+              <PhotoPlaceholder
+                src={item.photo}
                 alt={item.caption}
-                fill
-                loading="lazy"
+                icon={afterIcons[item.iconKey]}
                 sizes="(min-width: 768px) 38vw, 90vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
               />
               <div
                 aria-hidden="true"

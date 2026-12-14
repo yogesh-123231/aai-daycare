@@ -7,7 +7,7 @@ import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
 import TrainingCardGrid from "@/components/programmes/TrainingCardGrid";
 import JoinBand from "@/components/ui/JoinBand";
-import { trainingData } from "@/data/programmesAndSupport";
+import { trainingData } from "@/data/training";
 
 export const metadata = { title: "Training" };
 

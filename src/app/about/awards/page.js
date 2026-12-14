@@ -1,13 +1,14 @@
 /**
  * Certificates and awards page (URL: /about/awards).
- * Content: src/data/aboutPages.js
+ * Content: src/data/awards.js
  */
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
+import PhotoGrid from "@/components/gallery/PhotoGrid";
 import LightboxGrid from "@/components/ui/LightboxGrid";
 import JoinBand from "@/components/ui/JoinBand";
-import { awardsData } from "@/data/aboutPages";
+import { awardsData } from "@/data/awards";
 
 export const metadata = { title: "Certificates and awards" };
 
@@ -17,7 +18,6 @@ export default function AboutAwardsPage() {
       <PageBanner
         label={awardsData.banner.label}
         title={awardsData.banner.title}
-        image={awardsData.banner.image}
       />
 
       {/* Section A: Our certificates */}
@@ -58,7 +58,7 @@ export default function AboutAwardsPage() {
           />
         </div>
         <div className="mt-[clamp(2rem,4vw,3rem)]">
-          <LightboxGrid photos={awardsData.awards} />
+          <PhotoGrid photos={awardsData.awards} label="Awards" fit="contain" />
         </div>
       </Section>
 

@@ -1,18 +1,40 @@
 /**
  * Facilities page (URL: /programmes/facilities).
- * Content: src/data/programmesAndSupport.js
+ * Content: src/data/facilities.js
  */
-import Image from "next/image";
+import {
+  LuActivity,
+  LuBookOpen,
+  LuBriefcase,
+  LuClipboardList,
+  LuHandHelping,
+  LuHeartPulse,
+  LuMessageCircle,
+  LuPhone,
+  LuSparkles,
+} from "@/lib/icons";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
+import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
-import { facilitiesData } from "@/data/programmesAndSupport";
+import { facilitiesData } from "@/data/facilities";
 import { site } from "@/data/site";
 import { telLink } from "@/lib/links";
 
 export const metadata = { title: "Facilities" };
+
+const iconMap = {
+  sparkles: LuSparkles,
+  book: LuBookOpen,
+  briefcase: LuBriefcase,
+  message: LuMessageCircle,
+  activity: LuActivity,
+  hand: LuHandHelping,
+  clipboard: LuClipboardList,
+  heart: LuHeartPulse,
+};
 
 export default function ProgrammesFacilitiesPage() {
   return (
@@ -20,7 +42,6 @@ export default function ProgrammesFacilitiesPage() {
       <PageBanner
         label={facilitiesData.banner.label}
         title={facilitiesData.banner.title}
-        image={facilitiesData.banner.image}
       />
 
       <Section tone="white" className="relative overflow-hidden">
@@ -52,14 +73,12 @@ export default function ProgrammesFacilitiesPage() {
           {facilitiesData.items.map((item, i) => (
             <li key={item.title}>
               <Reveal from="up" delay={i * 0.05} className="h-full">
-                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-md">
-                  <Image
-                    src={item.image}
+                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md">
+                  <PhotoPlaceholder
+                    src={item.photo}
                     alt={item.title}
-                    fill
-                    loading="lazy"
+                    icon={iconMap[item.iconKey]}
                     sizes="(min-width: 1024px) 30vw, 90vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div
                     aria-hidden="true"
@@ -79,12 +98,13 @@ export default function ProgrammesFacilitiesPage() {
                   Want to see our centre?
                 </h3>
                 <p className="mt-2 text-sm text-white/90">
-                  Call{" "}
+                  Reach us on{" "}
                   <a
                     href={telLink(site.phones[0])}
-                    className="font-bold text-sun underline underline-offset-4"
+                    className="inline-flex items-center gap-1 font-bold text-sun underline underline-offset-4"
                   >
-                    {site.phones[0]}
+                    <LuPhone className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{site.phones[0]}</span>
                   </a>{" "}
                   and we will happily show you around.
                 </p>

@@ -21,7 +21,7 @@ import SpotlightCard from "@/components/ui/SpotlightCard";
 import LightboxGrid from "@/components/ui/LightboxGrid";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
-import { aboutData } from "@/data/aboutPages";
+import { aboutData } from "@/data/about";
 import { site } from "@/data/site";
 
 export const metadata = { title: "About us" };
@@ -56,7 +56,7 @@ export default function AboutPage() {
                 className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl"
               >
                 <Image
-                  src={aboutData.intro.image}
+                  src={aboutData.intro.photo}
                   alt={aboutData.intro.imageAlt}
                   fill
                   loading="lazy"

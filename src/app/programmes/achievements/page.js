@@ -1,6 +1,6 @@
 /**
  * Children's achievements page (URL: /programmes/achievements).
- * Content: src/data/programmesAndSupport.js
+ * Content: src/data/achievements.js
  */
 import Image from "next/image";
 import PageBanner from "@/components/ui/PageBanner";
@@ -8,7 +8,7 @@ import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
-import { achievementsData } from "@/data/programmesAndSupport";
+import { achievementsData } from "@/data/achievements";
 
 export const metadata = { title: "Children's achievements" };
 
@@ -18,7 +18,6 @@ export default function ProgrammesAchievementsPage() {
       <PageBanner
         label={achievementsData.banner.label}
         title={achievementsData.banner.title}
-        image={achievementsData.banner.image}
       />
 
       <Section tone="white" className="relative overflow-hidden">
@@ -53,7 +52,7 @@ export default function ProgrammesAchievementsPage() {
                 <div className="group h-full overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-mist">
                     <Image
-                      src={item.image}
+                      src={item.photo}
                       alt={item.label}
                       fill
                       loading="lazy"

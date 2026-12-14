@@ -9,6 +9,7 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
 import { supportersData } from "@/data/programmesAndSupport";
+import { findBlockPhoto } from "@/lib/blockPhoto";
 
 export const metadata = { title: "Our supporters" };
 
@@ -46,28 +47,33 @@ export default function SupportSupportersPage() {
           className="pointer-events-none absolute -top-10 right-[6%] h-20 w-20 rounded-full bg-sun"
         />
         <ul className="grid gap-[clamp(1rem,1.8vw,1.5rem)] sm:grid-cols-2 lg:grid-cols-3">
-          {supportersData.items.map((item, i) => (
-            <li key={item.name}>
-              <Reveal from="up" delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-violet/10 bg-white p-[clamp(1.5rem,2.4vw,2rem)] text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                  <div className="relative h-24 w-44">
-                    <Image
-                      src={item.logo}
-                      alt={item.name}
-                      fill
-                      loading="lazy"
-                      sizes="176px"
-                      className="object-contain"
-                    />
+          {supportersData.items.map((item, i) => {
+            const photo = findBlockPhoto("support/supporters", item.name) || item.logo;
+            return (
+              <li key={item.name}>
+                <Reveal from="up" delay={i * 0.06} className="h-full">
+                  <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-violet/10 bg-white p-[clamp(1.5rem,2.4vw,2rem)] text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                    <div className="relative h-24 w-44">
+                      {photo && (
+                        <Image
+                          src={photo}
+                          alt={item.name}
+                          fill
+                          loading="lazy"
+                          sizes="176px"
+                          className="object-contain"
+                        />
+                      )}
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold text-violet-dark">
+                      {item.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-ink/70">{item.sub}</p>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-violet-dark">
-                    {item.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-ink/70">{item.sub}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

@@ -2,15 +2,15 @@
  * Our goals page (URL: /about/goals).
  * Content: src/data/aboutPages.js
  */
-import Image from "next/image";
-import { LuBriefcase, LuUsers, LuMegaphone, LuSparkles } from "@/lib/icons";
+import { LuBriefcase, LuUsers, LuMegaphone, LuSparkles, LuHeartHandshake } from "@/lib/icons";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
-import { goalsData } from "@/data/aboutPages";
+import { goalsData } from "@/data/goals";
 
 export const metadata = { title: "Our goals" };
 
@@ -57,13 +57,11 @@ export default function AboutGoalsPage() {
         <div className="grid items-center gap-[clamp(2rem,5vw,4.5rem)] md:grid-cols-2">
           <Reveal from="left">
             <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl">
-              <Image
-                src={goalsData.promise.image}
+              <PhotoPlaceholder
+                src={goalsData.promise.photo}
                 alt={goalsData.promise.imageAlt}
-                fill
-                loading="lazy"
+                icon={LuHeartHandshake}
                 sizes="(min-width: 768px) 45vw, 95vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
               />
             </div>
           </Reveal>

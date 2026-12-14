@@ -5,9 +5,10 @@
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
-import LightboxGrid from "@/components/ui/LightboxGrid";
+import PhotoGrid from "@/components/gallery/PhotoGrid";
 import JoinBand from "@/components/ui/JoinBand";
 import { donorsData } from "@/data/programmesAndSupport";
+import { donorsPhotos } from "@/data/media";
 
 export const metadata = { title: "Our donors" };
 
@@ -40,7 +41,7 @@ export default function SupportDonorsPage() {
       </Section>
 
       <Section tone="mist" className="relative overflow-hidden">
-        <LightboxGrid photos={donorsData.photos} />
+        <PhotoGrid photos={donorsPhotos} label="Our donors" fit="contain" />
       </Section>
 
       <JoinBand />

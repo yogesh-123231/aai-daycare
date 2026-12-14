@@ -2,7 +2,6 @@
  * Our journey page (URL: /about/journey).
  * Content: src/data/aboutPages.js
  */
-import Image from "next/image";
 import {
   LuBookOpen,
   LuBriefcase,
@@ -12,14 +11,16 @@ import {
   LuUsers,
   LuClipboardList,
   LuSmile,
+  LuHeartHandshake,
 } from "@/lib/icons";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
-import { journeyData } from "@/data/aboutPages";
+import { journeyData } from "@/data/journey";
 
 export const metadata = { title: "Our journey" };
 
@@ -46,13 +47,11 @@ export default function AboutJourneyPage() {
                 className="absolute -bottom-[clamp(0.75rem,1.5vw,1.25rem)] -left-[clamp(0.75rem,1.5vw,1.25rem)] h-[clamp(5rem,10vw,8rem)] w-[clamp(5rem,10vw,8rem)] rounded-full bg-sun"
               />
               <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl">
-                <Image
-                  src={journeyData.intro.image}
+                <PhotoPlaceholder
+                  src={journeyData.intro.photo}
                   alt={journeyData.intro.imageAlt}
-                  fill
-                  loading="lazy"
+                  icon={LuHeartHandshake}
                   sizes="(min-width: 768px) 45vw, 95vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
             </div>
@@ -75,20 +74,22 @@ export default function AboutJourneyPage() {
         <SectionTitle title="Milestones" />
 
         <div className="relative mt-[clamp(2.5rem,5vw,4rem)]">
-          {/* Center line on desktop, left line on mobile */}
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 left-[1.15rem] top-0 w-0.5 bg-gradient-to-b from-blue via-violet to-violet-dark md:left-1/2 md:-translate-x-1/2"
-          />
-
           <ol className="space-y-[clamp(1.5rem,3vw,2.5rem)]">
             {journeyData.milestones.map((m, i) => {
               const isLeft = i % 2 === 0;
+              const isLast = i === journeyData.milestones.length - 1;
               return (
                 <li
                   key={m.number}
                   className="relative grid items-center gap-4 pl-12 md:grid-cols-2 md:gap-[clamp(2rem,4vw,3.5rem)] md:pl-0"
                 >
+                  {/* Connecting line from this node to the next node only */}
+                  {!isLast && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute -bottom-[calc(clamp(1.5rem,3vw,2.5rem)+1.5rem)] left-[1.15rem] top-6 w-0.5 bg-gradient-to-b from-blue via-violet to-violet-dark md:left-1/2 md:-translate-x-1/2"
+                    />
+                  )}
                   {/* Numbered node */}
                   <span className="absolute left-0 top-6 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-sm font-bold text-white shadow-md md:left-1/2 md:-translate-x-1/2">
                     {m.number}
