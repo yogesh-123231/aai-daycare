@@ -16,14 +16,14 @@ export const metadata = { title: "Products" };
 
 export default function ProductsPage() {
   return (
-    <>
+    <div className="bg-white">
       <PageBanner
         label="Our products"
         title="Made by our children"
         image="/images/shared/diya1.jpg"
       />
 
-      <Section tone="mist" className="relative overflow-hidden">
+      <Section tone="white" className="relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-[6vw] -top-[4vw] h-[16vw] w-[16vw] rounded-full bg-sun/25"
@@ -93,6 +93,6 @@ export default function ProductsPage() {
       </Section>
 
       <JoinBand />
-    </>
+    </div>
   );
 }

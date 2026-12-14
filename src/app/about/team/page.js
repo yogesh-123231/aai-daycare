@@ -9,9 +9,28 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
 import { teamMembers } from "@/data/team";
-import { teamPhotos } from "@/data/teamPhotos";
+import { teamPhotos, teamFraming, teamCrop } from "@/data/teamPhotos";
 
 export const metadata = { title: "Our team" };
+
+const defaultFrame = { zoom: 1, x: 50, y: 20 };
+
+function frameStyle(name) {
+  const f = teamFraming[name] || defaultFrame;
+  return {
+    objectPosition: `${f.x}% ${f.y}%`,
+    transform: `scale(${f.zoom})`,
+    transformOrigin: `${f.x}% ${f.y}%`,
+  };
+}
+
+function cropImgStyle(crop) {
+  const visible = 100 - crop.top - crop.bottom;
+  return {
+    height: `${(100 / visible) * 100}%`,
+    top: `${-(crop.top / visible) * 100}%`,
+  };
+}
 
 function initials(name) {
   return name
@@ -58,14 +77,26 @@ export default function AboutTeamPage() {
                     />
                     <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-4 border-white bg-mist shadow-lg">
                       {photo ? (
-                        <Image
-                          src={photo}
-                          alt={person.name}
-                          fill
-                          loading="lazy"
-                          sizes="(min-width: 768px) 20vw, 60vw"
-                          className="object-cover object-top"
-                        />
+                        teamCrop[person.name] ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={photo}
+                            alt={person.name}
+                            loading="lazy"
+                            style={cropImgStyle(teamCrop[person.name])}
+                            className="absolute left-1/2 w-auto min-w-full max-w-none -translate-x-1/2 object-cover"
+                          />
+                        ) : (
+                          <Image
+                            src={photo}
+                            alt={person.name}
+                            fill
+                            loading="lazy"
+                            sizes="(min-width: 768px) 20vw, 60vw"
+                            style={frameStyle(person.name)}
+                            className="object-cover"
+                          />
+                        )
                       ) : (
                         <span className="font-display text-3xl font-bold text-violet">
                           {initials(person.name)}
@@ -108,14 +139,26 @@ export default function AboutTeamPage() {
                     />
                     <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-mist">
                       {photo ? (
-                        <Image
-                          src={photo}
-                          alt={person.name}
-                          fill
-                          loading="lazy"
-                          sizes="144px"
-                          className="object-cover object-top"
-                        />
+                        teamCrop[person.name] ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={photo}
+                            alt={person.name}
+                            loading="lazy"
+                            style={cropImgStyle(teamCrop[person.name])}
+                            className="absolute left-1/2 w-auto min-w-full max-w-none -translate-x-1/2 object-cover"
+                          />
+                        ) : (
+                          <Image
+                            src={photo}
+                            alt={person.name}
+                            fill
+                            loading="lazy"
+                            sizes="144px"
+                            style={frameStyle(person.name)}
+                            className="object-cover"
+                          />
+                        )
                       ) : (
                         <span className="font-display text-2xl font-bold text-violet">
                           {initials(person.name)}

@@ -11,7 +11,6 @@ export const mainNav = [
     label: "About",
     href: "/about",
     children: [
-      { label: "About us", href: "/about" },
       { label: "Trustee message", href: "/about/trustee-message" },
       { label: "Our goals", href: "/about/goals" },
       { label: "Our journey", href: "/about/journey" },
@@ -24,7 +23,6 @@ export const mainNav = [
     label: "Programmes",
     href: "/programmes",
     children: [
-      { label: "Overview", href: "/programmes" },
       { label: "Training", href: "/programmes/training" },
       { label: "Facilities", href: "/programmes/facilities" },
       { label: "Achievements", href: "/programmes/achievements" },
@@ -35,24 +33,13 @@ export const mainNav = [
     label: "Support",
     href: "/support",
     children: [
-      { label: "Ways to help", href: "/support" },
       { label: "Donate", href: "/support/donate" },
       { label: "Our donors", href: "/support/donors" },
       { label: "Supporters", href: "/support/supporters" },
       { label: "Volunteer", href: "/support/volunteer" },
     ],
   },
-  {
-    label: "Gallery",
-    href: "/gallery",
-    children: [
-      { label: "All", href: "/gallery" },
-      { label: "Events", href: "/gallery/events" },
-      { label: "Activities", href: "/gallery/activities" },
-      { label: "Videos", href: "/gallery/videos" },
-      { label: "Press", href: "/gallery/press" },
-    ],
-  },
+  { label: "Gallery", href: "/gallery" },
   { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
 ];

@@ -21,3 +21,13 @@ export const teamPhotos = {
   "Shraddha Patil": "/images/about/team/whatsapp-image-2025-12-18-at-4-22-29-pm.jpeg",
   "Amalu Jobish": "/images/about/team/whatsapp-image-2025-12-18-at-2-01-49-pm.jpeg"
 };
+
+export const teamFraming = {
+  "Mahendra Mohite": { zoom: 1.15, x: 50, y: 38 },
+  "Premlata Rupesh Patil": { zoom: 1.15, x: 50, y: 38 },
+};
+
+export const teamCrop = {
+  "Swati Mahendra Mohite": { top: 8, bottom: 52 },
+  "Vidya Deepak Kharade": { top: 8, bottom: 52 },
+};

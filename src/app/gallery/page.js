@@ -1,39 +1,34 @@
 /**
- * Gallery page (URL: /gallery). Only arranges components.
- * Photo lists: src/data/media.js
+ * Gallery page (URL: /gallery). Pure white background with filterable photos & videos.
+ * Content: src/data/media.js
  */
+import { Suspense } from "react";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
-import PhotoGrid from "@/components/gallery/PhotoGrid";
+import GalleryClient from "@/components/gallery/GalleryClient";
 import JoinBand from "@/components/ui/JoinBand";
-import { activitiesPhotos, eventsPhotos } from "@/data/media";
 
 export const metadata = { title: "Gallery" };
 
 export default function GalleryPage() {
   return (
-    <>
+    <div className="bg-white">
       <PageBanner
         label="Gallery"
         title="Gallery"
         image="/images/shared/annual11-scaled.jpg"
       />
 
-      <Section tone="mist" className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-10 right-[6%] h-20 w-20 rounded-full bg-sun"
-        />
+      <Section tone="white" className="relative overflow-hidden">
         <SectionTitle
           title="Moments from Aai"
           text="Celebrations, awards and everyday days in class. Tap a photo to see it larger."
         />
         <div className="mt-8">
-          <PhotoGrid
-            photos={[...new Set([...eventsPhotos, ...activitiesPhotos])]}
-            label="Gallery"
-          />
+          <Suspense fallback={null}>
+            <GalleryClient />
+          </Suspense>
         </div>
       </Section>
 
@@ -41,6 +36,6 @@ export default function GalleryPage() {
         heading="Be part of the next moment"
         text="Your support pays for teachers, therapy, meals and learning materials."
       />
-    </>
+    </div>
   );
 }
