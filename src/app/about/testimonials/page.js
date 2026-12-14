@@ -86,7 +86,7 @@ export default function AboutTestimonialsPage() {
       <PageBanner
         label="About us"
         title="Testimonials"
-        image="/media/2020/09/annual11-scaled.jpg"
+        image="/images/shared/annual11-scaled.jpg"
       />
 
       <Section tone="white" className="relative overflow-hidden">

@@ -13,19 +13,19 @@ const leaders = [
   {
     name: "Premlata Rupesh Patil",
     role: "President and Principal",
-    image: "/media/2021/05/Premlata-Rupesh-Patil.-principle.jpg",
+    image: "/images/shared/premlata-rupesh-patil-principle.jpg",
     featured: false,
   },
   {
     name: "Swati Mahendra Mohite",
     role: "Founder and Working Chairman",
-    image: "/media/2026/01/swati-e1769056610346.webp",
+    image: "/images/shared/swati-e1769056610346.webp",
     featured: true,
   },
   {
     name: "Vidya Deepak Kharade",
     role: "Vocational In-charge",
-    image: "/media/2026/01/vidya-e1769057022538.webp",
+    image: "/images/shared/vidya-e1769057022538.webp",
     featured: false,
   },
 ];

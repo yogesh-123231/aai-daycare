@@ -17,7 +17,7 @@ export default function GalleryEventsPage() {
       <PageBanner
         label="Gallery"
         title="Events"
-        image="/media/2020/09/annual1.jpg"
+        image="/images/shared/annual1.jpg"
       />
 
       <Section tone="mist" className="relative overflow-hidden">

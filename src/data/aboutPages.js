@@ -2,19 +2,18 @@
  * Content data for About Us, Our Journey, Our Goals, and Certificates & Awards pages.
  * Used in: src/app/about/page.js, journey/page.js, goals/page.js, awards/page.js
  */
-const m = "/media";
 
 export const journeyData = {
   banner: {
     label: "About us",
     title: "Our journey",
-    image: `${m}/2025/05/home-5.jpg`,
+    image: `/images/about/journey/image1.jpg`,
   },
   intro: {
     tag: "How it began",
     title: "From a small dream to a beacon of hope",
     text: "Aai began with a simple vision: to bring hope, dignity and opportunity to children with intellectual and developmental disabilities, especially in rural areas. We started by visiting nearby villages door to door and meeting parents one by one.",
-    image: `${m}/2025/05/home-5.jpg`,
+    image: `/images/about/journey/image1.jpg`,
     imageAlt: "Children learning at a table at Aai Day Care",
   },
   milestones: [
@@ -65,13 +64,13 @@ export const aboutData = {
   banner: {
     label: "About us",
     title: "A mission to help the helpless",
-    image: `${m}/2020/09/annual5-scaled.jpg`,
+    image: `/images/shared/annual5-scaled.jpg`,
   },
   intro: {
     tag: "Who we are",
     title: "Aai Day Care Sanstha, Pen, Raigad",
     text: "A residential vocational training centre for children and adults with intellectual disabilities, founded by Mrs. Swati Mahendra Mohite. Inspired by her daughter Chaitali, she opened her home to other special children, and it grew into a trust in 2010.",
-    image: `${m}/2020/09/aboutus-e1744633446329.jpg`,
+    image: `/images/shared/aboutus-e1744633446329.jpg`,
     imageAlt: "Swati Mohite and family at Aai Day Care",
   },
   stats: [
@@ -113,12 +112,12 @@ export const aboutData = {
     },
   ],
   moments: [
-    { src: `${m}/2020/09/annual1.jpg`, alt: "Annual function at Aai Day Care" },
-    { src: `${m}/2020/09/dahihandi1.jpg`, alt: "Dahi Handi celebration" },
-    { src: `${m}/2020/09/teacher1.jpg`, alt: "Teachers' Day celebration" },
-    { src: `${m}/2020/09/other1.jpg`, alt: "Daily life at Aai Day Care" },
-    { src: `${m}/2020/09/annual2.jpg`, alt: "Stage performance by children" },
-    { src: `${m}/2020/09/annual11-scaled.jpg`, alt: "Community celebration at Aai" },
+    { src: `/images/shared/annual1.jpg`, alt: "Annual function at Aai Day Care" },
+    { src: `/images/gallery/events/dahihandi1-1.jpg`, alt: "Dahi Handi celebration" },
+    { src: `/images/shared/teacher1.jpg`, alt: "Teachers' Day celebration" },
+    { src: `/images/shared/other1.jpg`, alt: "Daily life at Aai Day Care" },
+    { src: `/images/shared/annual2.jpg`, alt: "Stage performance by children" },
+    { src: `/images/shared/annual11-scaled.jpg`, alt: "Community celebration at Aai" },
   ],
 };
 
@@ -126,7 +125,7 @@ export const goalsData = {
   banner: {
     label: "About us",
     title: "Our goals",
-    image: `${m}/2020/09/annual11-scaled.jpg`,
+    image: `/images/shared/annual11-scaled.jpg`,
   },
   intro: {
     title: "Join hands to transform lives with care and compassion",
@@ -154,7 +153,7 @@ export const goalsData = {
     tag: "Our promise",
     title: "Strengths first, always",
     text: "We focus on each child's strengths and abilities, keep improving, and care for their education, emotional, physical and social needs.",
-    image: `${m}/2020/09/annual12-scaled.jpg`,
+    image: `/images/about/goals/image1.jpg`,
     imageAlt: "Children smiling at Aai Day Care",
   },
 };
@@ -163,18 +162,18 @@ export const awardsData = {
   banner: {
     label: "About us",
     title: "Certificates and awards",
-    image: `${m}/2020/09/annual5-scaled.jpg`,
+    image: `/images/shared/annual5-scaled.jpg`,
   },
   certificates: [
-    { src: `${m}/2020/09/annual1.jpg`, alt: "Charity Commissioner Registration Certificate" },
-    { src: `${m}/2020/09/annual2.jpg`, alt: "Government License & Recognition Certificate" },
+    { src: `/images/shared/annual1.jpg`, alt: "Charity Commissioner Registration Certificate" },
+    { src: `/images/shared/annual2.jpg`, alt: "Government License & Recognition Certificate" },
   ],
   awards: [
-    { src: `${m}/2020/09/annual5-scaled.jpg`, alt: "Madhavrao Gore Seva Gaurav Award 2024" },
-    { src: `${m}/2020/09/annual11-scaled.jpg`, alt: "Annual function felicitation" },
-    { src: `${m}/2020/09/annual12-scaled.jpg`, alt: "State-level social service recognition" },
-    { src: `${m}/2020/09/teacher1.jpg`, alt: "Teachers' Day honour" },
-    { src: `${m}/2020/09/dahihandi1.jpg`, alt: "Community award ceremony" },
-    { src: `${m}/2020/09/other1.jpg`, alt: "District felicitation" },
+    { src: `/images/shared/annual5-scaled.jpg`, alt: "Madhavrao Gore Seva Gaurav Award 2024" },
+    { src: `/images/shared/annual11-scaled.jpg`, alt: "Annual function felicitation" },
+    { src: `/images/about/goals/image1.jpg`, alt: "State-level social service recognition" },
+    { src: `/images/shared/teacher1.jpg`, alt: "Teachers' Day honour" },
+    { src: `/images/gallery/events/dahihandi1-1.jpg`, alt: "Community award ceremony" },
+    { src: `/images/shared/other1.jpg`, alt: "District felicitation" },
   ],
 };

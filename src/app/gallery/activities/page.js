@@ -17,7 +17,7 @@ export default function GalleryActivitiesPage() {
       <PageBanner
         label="Gallery"
         title="Activities"
-        image="/media/2025/05/home-5.jpg"
+        image="/images/about/journey/image1.jpg"
       />
 
       <Section tone="mist" className="relative overflow-hidden">

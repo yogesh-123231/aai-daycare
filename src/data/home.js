@@ -2,12 +2,11 @@
  * Text and photo paths for the Home page.
  * Used in: src/components/home/
  */
-const m = "/media";
 
 export const images = {
-  hero: `${m}/2025/05/home-5.jpg`,
-  heroSmall: `${m}/2020/09/diya1.jpg`,
-  founder: `${m}/2026/01/swati-e1769056610346.webp`,
+  hero: `/images/about/journey/image1.jpg`,
+  heroSmall: `/images/shared/diya1.jpg`,
+  founder: `/images/shared/swati-e1769056610346.webp`,
 };
 
 export const facts = [
@@ -35,11 +34,11 @@ export const therapies = [
 ];
 
 export const products = [
-  { name: "Diyas and candles", image: `${m}/2020/09/diya1.jpg` },
-  { name: "Rakhis", image: `${m}/2020/09/rakhi1.jpg` },
-  { name: "Ganesh mushak", image: `${m}/2020/09/mouse1.jpg` },
-  { name: "Paper and cloth bags", image: `${m}/2020/09/paper1.jpg` },
-  { name: "Files and greeting cards", image: `${m}/2020/09/file1.jpg` },
+  { name: "Diyas and candles", image: `/images/shared/diya1.jpg` },
+  { name: "Rakhis", image: `/images/shared/rakhi1.jpg` },
+  { name: "Ganesh mushak", image: `/images/shared/mouse1.jpg` },
+  { name: "Paper and cloth bags", image: `/images/shared/paper1.jpg` },
+  { name: "Files and greeting cards", image: `/images/shared/file1.jpg` },
 ];
 
 export const giving = {
@@ -55,18 +54,18 @@ export const giving = {
 };
 
 export const gallery = [
-  { alt: "Annual function", image: `${m}/2020/09/annual1.jpg` },
-  { alt: "Dahi Handi celebration", image: `${m}/2020/09/dahihandi1.jpg` },
-  { alt: "Teachers' Day", image: `${m}/2020/09/teacher1.jpg` },
-  { alt: "Life at Aai", image: `${m}/2020/09/other1.jpg` },
-  { alt: "Annual function performance", image: `${m}/2020/09/annual2.jpg` },
+  { alt: "Annual function", image: `/images/shared/annual1.jpg` },
+  { alt: "Dahi Handi celebration", image: `/images/gallery/events/dahihandi1-1.jpg` },
+  { alt: "Teachers' Day", image: `/images/shared/teacher1.jpg` },
+  { alt: "Life at Aai", image: `/images/shared/other1.jpg` },
+  { alt: "Annual function performance", image: `/images/shared/annual2.jpg` },
 ];
 
 export const supporters = [
-  { name: "HIKAL", image: `${m}/2025/05/HIKAL.png` },
-  { name: "JSW Steel", image: `${m}/2025/05/JSW-Steel-Ltd.jpg` },
-  { name: "Reliance Industries", image: `${m}/2025/05/rl.png` },
-  { name: "Camlin", image: `${m}/2025/05/Camlin_Kokuyo_logo.png` },
+  { name: "HIKAL", image: `/images/shared/hikal.png` },
+  { name: "JSW Steel", image: `/images/shared/jsw-steel-ltd.jpg` },
+  { name: "Reliance Industries", image: `/images/shared/rl.png` },
+  { name: "Camlin", image: `/images/shared/camlin-kokuyo-logo.png` },
 ];
 
 export const admission = [
@@ -77,28 +76,28 @@ export const admission = [
 
 export const heroSlides = [
   {
-    src: `${m}/2020/09/annual5-scaled.jpg`,
+    src: `/images/shared/annual5-scaled.jpg`,
     line1: "Together, We Unlock",
     line2: "Every Child's Potential",
     text: "Your gift helps children in Pen access special education, therapy and everyday care.",
     position: "object-[70%_20%] md:object-[75%_25%]",
   },
   {
-    src: `${m}/2020/09/annual11-scaled.jpg`,
+    src: `/images/shared/annual11-scaled.jpg`,
     line1: "Every Stage",
     line2: "Builds Confidence",
     text: "Celebrations give our children a place to perform and feel proud.",
     position: "object-[65%_20%] md:object-[75%_20%]",
   },
   {
-    src: `${m}/2020/09/mouse10-scaled.jpg`,
+    src: `/images/programmes/achievements/image3.jpg`,
     line1: "Small Hands,",
     line2: "Real Skills",
     text: "Making crafts helps our children learn and earn.",
     position: "object-[60%_30%] md:object-[70%_35%]",
   },
   {
-    src: `${m}/2020/09/aboutus-e1744633446329.jpg`,
+    src: `/images/shared/aboutus-e1744633446329.jpg`,
     line1: "A Home That",
     line2: "Cares Like Aai",
     text: "Hostel care and daily attention help children feel safe.",

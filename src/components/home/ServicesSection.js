@@ -13,7 +13,7 @@ const services = [
     title: "Training",
     text: "Skills from daily habits to making candles, bags and jewellery.",
     href: "/programmes",
-    image: "/media/2025/05/home-5.jpg",
+    image: "/images/about/journey/image1.jpg",
     offsetClass: "lg:translate-y-0",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-[clamp(1.1rem,1.5vw,1.35rem)] w-[clamp(1.1rem,1.5vw,1.35rem)]" aria-hidden="true">
@@ -25,7 +25,7 @@ const services = [
     title: "Facilities",
     text: "Classrooms, therapy rooms, a hostel and healthy meals.",
     href: "/programmes",
-    image: "/media/2020/09/other1.jpg",
+    image: "/images/shared/other1.jpg",
     offsetClass: "lg:translate-y-[clamp(1.25rem,2.4vw,2.25rem)]",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-[clamp(1.1rem,1.5vw,1.35rem)] w-[clamp(1.1rem,1.5vw,1.35rem)]" aria-hidden="true">
@@ -37,7 +37,7 @@ const services = [
     title: "Children's achievement",
     text: "Awards and proud moments of our children.",
     href: "/gallery",
-    image: "/media/2020/09/annual1.jpg",
+    image: "/images/shared/annual1.jpg",
     offsetClass: "lg:translate-y-0",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-[clamp(1.1rem,1.5vw,1.35rem)] w-[clamp(1.1rem,1.5vw,1.35rem)]" aria-hidden="true">
@@ -50,7 +50,7 @@ const services = [
     title: "Join our volunteers",
     text: "Give your time and skills to a child's day.",
     href: "/support",
-    image: "/media/2020/09/teacher1.jpg",
+    image: "/images/shared/teacher1.jpg",
     offsetClass: "lg:translate-y-[clamp(1.25rem,2.4vw,2.25rem)]",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-[clamp(1.1rem,1.5vw,1.35rem)] w-[clamp(1.1rem,1.5vw,1.35rem)]" aria-hidden="true">

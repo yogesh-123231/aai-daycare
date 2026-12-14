@@ -33,7 +33,7 @@ export const goalsData = {
     tag: "Our promise",
     title: "Strengths first, always",
     text: "We focus on each child's strengths and abilities, keep improving, and care for their education, emotional, physical and social needs.",
-    photo: "/images/about/Ourgoals/image1.jpg",
+    photo: "/images/about/goals/image1.jpg",
     imageAlt: "Children smiling at Aai Day Care",
   },
 };

@@ -5,6 +5,7 @@
  */
 import Image from "next/image";
 import Link from "next/link";
+import PlayButton from "@/components/ui/PlayButton";
 import Reveal from "@/components/motion/Reveal";
 import { images } from "@/data/home";
 
@@ -27,9 +28,9 @@ export default function Story() {
               </span>
             </div>
 
-            <Link
-              href="/about"
-              aria-label="Read our story"
+            <PlayButton
+              videoKey="home-story"
+              ariaLabel="Watch our story"
               className="absolute -bottom-[clamp(0.75rem,1.5vw,1.25rem)] -right-[clamp(0.5rem,1.2vw,1rem)] flex h-[clamp(3.25rem,4.5vw,4.25rem)] w-[clamp(3.25rem,4.5vw,4.25rem)] items-center justify-center rounded-full bg-sun text-violet-dark shadow-lg transition hover:scale-105"
             >
               <svg
@@ -40,7 +41,7 @@ export default function Story() {
               >
                 <path d="M8 5v14l11-7z" />
               </svg>
-            </Link>
+            </PlayButton>
           </div>
         </Reveal>
 

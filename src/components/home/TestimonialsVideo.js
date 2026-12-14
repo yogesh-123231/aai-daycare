@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import PlayButton from "@/components/ui/PlayButton";
 import { images } from "@/data/home";
 
 const reviews = [
@@ -171,10 +171,10 @@ export default function TestimonialsVideo() {
         </div>
 
         {/* Right video/story preview card */}
-        <Link
-          href="/gallery"
-          aria-label="Watch a day at Aai"
-          className="group relative mx-auto block aspect-[4/4.2] w-full max-w-[clamp(20rem,34vw,30rem)] overflow-hidden rounded-bl-[clamp(1.25rem,2vw,2rem)] rounded-br-[clamp(1.25rem,2vw,2rem)] rounded-tl-[clamp(5rem,10vw,8.5rem)] rounded-tr-[clamp(1.25rem,2vw,2rem)] shadow-2xl"
+        <PlayButton
+          videoKey="home-testimonial"
+          ariaLabel="Watch a day at Aai"
+          className="group relative mx-auto block aspect-[4/4.2] w-full max-w-[clamp(20rem,34vw,30rem)] overflow-hidden rounded-bl-[clamp(1.25rem,2vw,2rem)] rounded-br-[clamp(1.25rem,2vw,2rem)] rounded-tl-[clamp(5rem,10vw,8.5rem)] rounded-tr-[clamp(1.25rem,2vw,2rem)] text-left shadow-2xl"
         >
           <Image
             src={images.hero}
@@ -211,7 +211,7 @@ export default function TestimonialsVideo() {
               A short film about our children and their teachers
             </p>
           </div>
-        </Link>
+        </PlayButton>
       </div>
     </section>
   );

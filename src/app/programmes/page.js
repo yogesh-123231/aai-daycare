@@ -24,7 +24,7 @@ const cards = [
     text: "Six class levels, from pre-primary to vocational work.",
     cta: "See the training",
     href: "/programmes/training",
-    image: "/media/2020/09/teacher1.jpg",
+    image: "/images/shared/teacher1.jpg",
     icon: FaGraduationCap,
   },
   {
@@ -32,7 +32,7 @@ const cards = [
     text: "Classrooms, therapy rooms and a hostel.",
     cta: "Take a look around",
     href: "/programmes/facilities",
-    image: "/media/2025/05/home-5.jpg",
+    image: "/images/about/journey/image1.jpg",
     icon: FaHome,
   },
   {
@@ -40,7 +40,7 @@ const cards = [
     text: "What our children make and earn.",
     cta: "See achievements",
     href: "/programmes/achievements",
-    image: "/media/2020/09/annual5-scaled.jpg",
+    image: "/images/shared/annual5-scaled.jpg",
     icon: FaStar,
   },
   {
@@ -48,7 +48,7 @@ const cards = [
     text: "How to enrol your child.",
     cta: "How to join",
     href: "/programmes/admission",
-    image: "/media/2020/09/other1.jpg",
+    image: "/images/shared/other1.jpg",
     icon: FaUserCheck,
   },
 ];
@@ -59,7 +59,7 @@ export default function ProgrammesPage() {
       <PageBanner
         label="Programmes"
         title="Programmes"
-        image="/media/2025/05/home-5.jpg"
+        image="/images/about/journey/image1.jpg"
       />
 
       {/* Intro + 3 stat pills */}

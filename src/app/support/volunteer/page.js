@@ -52,7 +52,7 @@ export default function VolunteerPage() {
       <PageBanner
         label="Support"
         title="Volunteer"
-        image="/media/2020/09/annual1.jpg"
+        image="/images/shared/annual1.jpg"
       />
 
       {/* 3 SpotlightCards */}
@@ -98,7 +98,7 @@ export default function VolunteerPage() {
               />
               <div className="relative aspect-[4/3] w-3/4 overflow-hidden rounded-3xl border-[6px] border-white bg-white shadow-xl">
                 <Image
-                  src="/media/2020/09/annual1.jpg"
+                  src="/images/shared/annual1.jpg"
                   alt="Volunteers with children at Aai"
                   fill
                   loading="lazy"
@@ -108,7 +108,7 @@ export default function VolunteerPage() {
               </div>
               <div className="relative -mt-20 ml-auto aspect-[4/3] w-3/5 overflow-hidden rounded-3xl border-[6px] border-white bg-white shadow-xl">
                 <Image
-                  src="/media/2020/09/file1.jpg"
+                  src="/images/shared/file1.jpg"
                   alt="Children crafting at Aai"
                   fill
                   loading="lazy"
@@ -118,7 +118,7 @@ export default function VolunteerPage() {
               </div>
               <div className="relative -mt-12 ml-12 aspect-[16/10] w-3/5 overflow-hidden rounded-3xl border-[6px] border-white bg-white shadow-xl">
                 <Image
-                  src="/media/2020/09/teacher1.jpg"
+                  src="/images/shared/teacher1.jpg"
                   alt="Classroom learning at Aai"
                   fill
                   loading="lazy"

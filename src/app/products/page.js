@@ -20,7 +20,7 @@ export default function ProductsPage() {
       <PageBanner
         label="Our products"
         title="Made by our children"
-        image="/media/2020/09/diya1.jpg"
+        image="/images/shared/diya1.jpg"
       />
 
       <Section tone="mist" className="relative overflow-hidden">

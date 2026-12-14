@@ -7,7 +7,7 @@ export const leaders = [
   {
     "name": "Swati Mahendra Mohite",
     "role": "Founder and Working Chairman",
-    "photo": "/media/2026/01/swati-e1769056610346.webp"
+    "photo": "/images/shared/swati-e1769056610346.webp"
   },
   {
     "name": "Premlata Rupesh Patil",
@@ -22,23 +22,23 @@ export const leaders = [
 ];
 
 export const staffPhotos = [
-  "/media/2021/05/Nisha-Prashant-Patil-special-educator-scaled.jpg",
-  "/media/2021/05/Nisha-Prashant-Patil-special-educator.jpg",
-  "/media/2021/05/Premlata-Rupesh-Patil.-principle-scaled.jpg",
-  "/media/2021/05/Premlata-Rupesh-Patil.-principle.jpg",
-  "/media/2021/05/WhatsApp-Image-2025-12-17-at-4.31.13-PM.jpeg",
-  "/media/2021/05/ab-bg-page-title.jpg",
-  "/media/2021/05/swati.jpeg",
-  "/media/2021/05/vidya.jpeg",
-  "/media/2025/08/Pratibha-Pramod-mokal-special-educator-scaled.jpg",
-  "/media/2025/08/Pratibha-Pramod-mokal-special-educator.jpg",
-  "/media/2025/08/WhatsApp-Image-2025-12-17-at-4.09.03-PM.jpeg",
-  "/media/2025/08/WhatsApp-Image-2025-12-17-at-4.09.25-PM.jpeg",
-  "/media/2025/08/WhatsApp-Image-2025-12-17-at-4.09.41-PM.jpeg",
-  "/media/2025/08/WhatsApp-Image-2025-12-17-at-4.09.58-PM.jpeg",
-  "/media/2025/08/WhatsApp-Image-2025-12-17-at-4.10.15-PM.jpeg",
-  "/media/2025/08/WhatsApp-Image-2025-12-17-at-4.10.36-PM.jpeg",
-  "/media/2025/08/WhatsApp-Image-2025-12-17-at-4.10.54-PM.jpeg"
+  "/images/about/team/nisha-prashant-patil-special-educator-scaled.jpg",
+  "/images/about/team/nisha-prashant-patil-special-educator.jpg",
+  "/images/about/team/premlata-rupesh-patil-principle-scaled.jpg",
+  "/images/shared/premlata-rupesh-patil-principle.jpg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-31-13-pm.jpeg",
+  "/images/about/team/ab-bg-page-title.jpg",
+  "/images/shared/swati.jpeg",
+  "/images/about/team/vidya.jpeg",
+  "/images/about/team/pratibha-pramod-mokal-special-educator-scaled.jpg",
+  "/images/about/team/pratibha-pramod-mokal-special-educator.jpg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-09-03-pm.jpeg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-09-25-pm.jpeg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-09-41-pm.jpeg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-09-58-pm.jpeg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-10-15-pm.jpeg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-10-36-pm.jpeg",
+  "/images/about/team/whatsapp-image-2025-12-17-at-4-10-54-pm.jpeg"
 ];
 
 export const quotes = [

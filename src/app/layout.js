@@ -21,7 +21,7 @@ export const metadata = {
   description:
     "Education, therapy and vocational training for children with intellectual disabilities in Pen, Raigad.",
   icons: {
-    icon: "/media/2021/06/logo.png",
+    icon: "/images/brand/logo.png",
   },
 };
 

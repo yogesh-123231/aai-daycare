@@ -15,9 +15,9 @@ import { telLink } from "@/lib/links";
 export const metadata = { title: "Contact us" };
 
 const campusPhotos = [
-  { src: "/media/2020/09/annual1.jpg", alt: "Aai Day Care campus and students" },
-  { src: "/media/2020/09/annual2.jpg", alt: "Classroom and celebration at Aai" },
-  { src: "/media/2020/09/other1.jpg", alt: "Activities at Aai Day Care" },
+  { src: "/images/shared/annual1.jpg", alt: "Aai Day Care campus and students" },
+  { src: "/images/shared/annual2.jpg", alt: "Classroom and celebration at Aai" },
+  { src: "/images/shared/other1.jpg", alt: "Activities at Aai Day Care" },
 ];
 
 export default function ContactPage() {
@@ -26,7 +26,7 @@ export default function ContactPage() {
       <PageBanner
         label="We would love to hear from you"
         title="Contact us"
-        image="/media/2025/05/home-5.jpg"
+        image="/images/about/journey/image1.jpg"
       />
 
       {/* Split contact details + message form */}

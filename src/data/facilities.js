@@ -20,7 +20,7 @@ export const facilitiesData = {
     {
       title: "Occupational Therapy",
       iconKey: "hand",
-      photo: "/images/programmes/facilities/occupationTherapy.jpeg",
+      photo: "/images/programmes/facilities/occupational-therapy.jpeg",
     },
     { title: "Computer Education", iconKey: "clipboard", photo: null },
     { title: "Free Medical Check-up and Medicine", iconKey: "heart", photo: null },

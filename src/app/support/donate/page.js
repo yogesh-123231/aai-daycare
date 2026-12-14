@@ -62,7 +62,7 @@ export default function SupportDonatePage() {
       <PageBanner
         label="Support"
         title="Donate"
-        image="/media/2020/09/annual5-scaled.jpg"
+        image="/images/shared/annual5-scaled.jpg"
       />
 
       {/* Choose how you want to give */}
@@ -160,7 +160,7 @@ export default function SupportDonatePage() {
             <div className="relative mx-auto max-w-lg pb-6">
               <div className="relative aspect-[16/10] w-4/5 overflow-hidden rounded-3xl border-[6px] border-white bg-white shadow-lg">
                 <Image
-                  src="/media/2020/09/dahihandi1.jpg"
+                  src="/images/gallery/events/dahihandi1-1.jpg"
                   alt="Celebration at Aai Day Care"
                   fill
                   loading="lazy"
@@ -170,7 +170,7 @@ export default function SupportDonatePage() {
               </div>
               <div className="relative -mt-16 ml-auto aspect-[16/10] w-3/5 overflow-hidden rounded-3xl border-[6px] border-white bg-white shadow-xl">
                 <Image
-                  src="/media/2025/05/home-5.jpg"
+                  src="/images/about/journey/image1.jpg"
                   alt="Children learning at Aai Day Care"
                   fill
                   loading="lazy"

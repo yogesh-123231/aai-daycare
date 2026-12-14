@@ -11,7 +11,7 @@ export const aboutData = {
     tag: "Who we are",
     title: "Aai Day Care Sanstha, Pen, Raigad",
     text: "A residential vocational training centre for children and adults with intellectual disabilities, founded by Mrs. Swati Mahendra Mohite. Inspired by her daughter Chaitali, she opened her home to other special children, and it grew into a trust in 2010.",
-    photo: "/images/about/aboutus/intro.jpg",
+    photo: "/images/about/intro.jpg",
     imageAlt: "Swati Mohite and family at Aai Day Care",
   },
   stats: [
@@ -53,11 +53,11 @@ export const aboutData = {
     },
   ],
   moments: [
-    { src: "/images/about/aboutus/image1.jpg", alt: "Moments at Aai Day Care 1" },
-    { src: "/images/about/aboutus/image2.png", alt: "Moments at Aai Day Care 2" },
-    { src: "/images/about/aboutus/image3.png", alt: "Moments at Aai Day Care 3" },
-    { src: "/images/about/aboutus/image4.png", alt: "Moments at Aai Day Care 4" },
-    { src: "/images/about/aboutus/image5.png", alt: "Moments at Aai Day Care 5" },
-    { src: "/images/about/aboutus/image6.png", alt: "Moments at Aai Day Care 6" },
+    { src: "/images/about/image1.jpg", alt: "Moments at Aai Day Care 1" },
+    { src: "/images/about/image2.png", alt: "Moments at Aai Day Care 2" },
+    { src: "/images/about/image3.png", alt: "Moments at Aai Day Care 3" },
+    { src: "/images/about/image4.png", alt: "Moments at Aai Day Care 4" },
+    { src: "/images/about/image5.png", alt: "Moments at Aai Day Care 5" },
+    { src: "/images/about/image6.png", alt: "Moments at Aai Day Care 6" },
   ],
 };

@@ -3,8 +3,8 @@
  * Content: src/data/aboutPages.js
  */
 import Image from "next/image";
-import Link from "next/link";
 import { FiPlay } from "react-icons/fi";
+import PlayButton from "@/components/ui/PlayButton";
 import {
   LuSearch,
   LuSparkles,
@@ -22,7 +22,6 @@ import LightboxGrid from "@/components/ui/LightboxGrid";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
 import { aboutData } from "@/data/about";
-import { site } from "@/data/site";
 
 export const metadata = { title: "About us" };
 
@@ -48,11 +47,9 @@ export default function AboutPage() {
                 aria-hidden="true"
                 className="absolute -bottom-[clamp(0.75rem,1.5vw,1.25rem)] -left-[clamp(0.75rem,1.5vw,1.25rem)] h-[clamp(5rem,10vw,8rem)] w-[clamp(5rem,10vw,8rem)] rounded-full bg-sun"
               />
-              <Link
-                href={site.youtube}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Watch video about Aai Day Care"
+              <PlayButton
+                videoKey="about-intro"
+                ariaLabel="Watch video about Aai Day Care"
                 className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl"
               >
                 <Image
@@ -66,7 +63,7 @@ export default function AboutPage() {
                 <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-violet-dark shadow-xl transition group-hover:scale-110">
                   <FiPlay className="ml-1 h-7 w-7" />
                 </span>
-              </Link>
+              </PlayButton>
             </div>
           </Reveal>
 

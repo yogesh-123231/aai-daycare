@@ -13,7 +13,7 @@ import { footerColumns, socialLinks } from "@/data/navigation";
 import { site } from "@/data/site";
 import { telLink } from "@/lib/links";
 
-const photo = "/media/2020/09/annual1.jpg"; // footer background photo
+const photo = "/images/shared/annual1.jpg"; // footer background photo
 
 export default function Footer() {
   return (

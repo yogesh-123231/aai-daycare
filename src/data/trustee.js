@@ -6,10 +6,10 @@ export const trusteeData = {
   banner: {
     label: "About Aai",
     title: "Trustee message",
-    image: "/media/2025/05/home-5.jpg",
+    image: "/images/about/journey/image1.jpg",
   },
   founder: {
-    photo: "/media/2026/01/swati-e1769056610346.webp",
+    photo: "/images/shared/swati-e1769056610346.webp",
     name: "Swati Mahendra Mohite",
     role: "Founder & Working Chairman",
   },

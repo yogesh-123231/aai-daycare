@@ -26,7 +26,7 @@ export default function SupportPage() {
       <PageBanner
         label="Support"
         title="Support us"
-        image="/media/2020/09/annual11-scaled.jpg"
+        image="/images/shared/annual11-scaled.jpg"
       />
 
       {/* Your support pays for (5 icons) */}
@@ -115,7 +115,7 @@ export default function SupportPage() {
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-mist sm:aspect-auto">
                   <Image
-                    src="/media/2020/09/annual5-scaled.jpg"
+                    src="/images/shared/annual5-scaled.jpg"
                     alt="Our donors"
                     fill
                     loading="lazy"
@@ -149,7 +149,7 @@ export default function SupportPage() {
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-mist sm:aspect-auto">
                   <Image
-                    src="/media/2025/05/home-5.jpg"
+                    src="/images/about/journey/image1.jpg"
                     alt="Supporters"
                     fill
                     loading="lazy"
@@ -188,7 +188,7 @@ export default function SupportPage() {
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-mist md:aspect-auto md:min-h-[12rem]">
               <Image
-                src="/media/2020/09/annual1.jpg"
+                src="/images/shared/annual1.jpg"
                 alt="Volunteer at Aai Day Care"
                 fill
                 loading="lazy"

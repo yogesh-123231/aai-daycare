@@ -31,7 +31,7 @@ export default function AboutTeamPage() {
       <PageBanner
         label="About us"
         title="The people behind Aai"
-        image="/media/2020/09/teacher1.jpg"
+        image="/images/shared/teacher1.jpg"
       />
 
       {/* Section A: Our leadership */}
