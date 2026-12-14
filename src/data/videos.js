@@ -6,14 +6,14 @@
 export const videos = {
   "home-story": {
     title: "Our Story — Aai Day Care",
-    link: "",
+    link: "https://youtu.be/tPvRAGlEIMo?si=8WOKJ4ULaPwAwU6b",
   },
   "home-testimonial": {
     title: "Watch a day at Aai",
-    link: "",
+    link: "https://youtu.be/gGjFxTpbCRI?si=R-UyeZjE-XP0CfWl",
   },
   "about-intro": {
     title: "About Aai Day Care",
-    link: "",
+    link: "https://youtu.be/edOIx_5-a4A?si=8ILbgm6tOFIid0YY",
   },
 };
