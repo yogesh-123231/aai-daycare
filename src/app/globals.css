@@ -14,7 +14,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -75,4 +75,33 @@ h3 {
   * {
     transition: none !important;
   }
+}
+
+/* Inner page banner bottom curve */
+@utility curve-bottom {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+/* Seamless JoinBand -> Footer merge on inner pages */
+:root {
+  --footer-edge: 48px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --footer-edge: 80px;
+  }
+}
+
+main:has(.join-band) + .site-footer {
+  margin-top: calc(var(--footer-edge) * -1);
+}
+
+main:has(.join-band) + .site-footer .footer-brush {
+  fill: #51114f;
 }

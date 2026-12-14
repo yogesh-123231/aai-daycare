@@ -17,10 +17,10 @@ const photo = "/media/2020/09/annual1.jpg"; // footer background photo
 
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-violet text-white">
+    <footer className="site-footer relative isolate z-2 overflow-hidden bg-violet text-white">
       <Image src={photo} alt="" fill sizes="100vw" className="-z-20 object-cover grayscale" />
       <div className="absolute inset-0 -z-10 bg-linear-to-br from-violet/90 via-violet-dark/90 to-blue/85" />
-      <svg viewBox="0 0 1440 84" preserveAspectRatio="none" className="absolute inset-x-0 -top-px h-12 w-full fill-white md:h-20" aria-hidden="true">
+      <svg viewBox="0 0 1440 84" preserveAspectRatio="none" className="footer-brush absolute inset-x-0 -top-px h-12 w-full fill-white md:h-20" aria-hidden="true">
         <path d={brushPath} />
       </svg>
 

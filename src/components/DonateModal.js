@@ -5,7 +5,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
+import { site } from "@/data/site";
 
 const bankDetails = [
   { label: "Bank name", value: "Canara Bank" },
@@ -60,8 +62,14 @@ export default function DonateModal() {
           >
             {/* Left: Bank transfer details */}
             <div className="p-[clamp(1.5rem,3vw,2.75rem)]">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-mist px-3 py-1.5 text-xs font-bold text-violet-dark">
-                Aai Day Care
+              <div className="relative h-12 w-28">
+                <Image
+                  src={site.logo}
+                  alt={site.name}
+                  fill
+                  sizes="112px"
+                  className="object-contain object-left"
+                />
               </div>
 
               <h2 className="mt-[clamp(0.9rem,1.6vw,1.25rem)] font-display text-[clamp(1.5rem,2.4vw,2.1rem)] font-extrabold leading-tight text-violet-dark">

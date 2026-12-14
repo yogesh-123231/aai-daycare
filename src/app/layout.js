@@ -20,6 +20,9 @@ export const metadata = {
   title: { default: "Aai Day Care Sanstha, Pen", template: "%s | Aai Day Care" },
   description:
     "Education, therapy and vocational training for children with intellectual disabilities in Pen, Raigad.",
+  icons: {
+    icon: "/media/2021/06/logo.png",
+  },
 };
 
 export default function RootLayout({ children }) {

@@ -4,6 +4,7 @@
  */
 import Image from "next/image";
 import Link from "next/link";
+import { LuPhone } from "@/lib/icons";
 import { images } from "@/data/home";
 import { site } from "@/data/site";
 import { telLink } from "@/lib/links";
@@ -172,9 +173,7 @@ export default function LeadershipSection() {
                   href={telLink(phone)}
                   className="inline-flex items-center gap-[0.4vw] text-white transition hover:text-sun"
                 >
-                  <span aria-hidden="true" className="text-sun">
-                    📞
-                  </span>
+                  <LuPhone className="h-4 w-4 text-sun" aria-hidden="true" />
                   <span>{phone}</span>
                 </a>
               ))}
