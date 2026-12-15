@@ -43,7 +43,6 @@ function validateAndNormalize(list) {
     throw new Error("src/data/blog.json must contain a JSON array.");
   }
   const seenSlugs = new Set();
-  const today = new Date().toISOString().slice(0, 10);
   const valid = [];
 
   for (const post of list) {
@@ -92,7 +91,6 @@ function validateAndNormalize(list) {
     }
 
     if (post.published === false) continue;
-    if (post.date > today) continue;
 
     valid.push({
       ...post,
