@@ -17,3 +17,9 @@ export const videos = {
     link: "https://youtu.be/edOIx_5-a4A?si=8ILbgm6tOFIid0YY",
   },
 };
+
+export const welcomeVideo = {
+  src: "/videos/home/welcome-video.mp4",
+  poster: "",
+  title: "About Aai Day Care",
+};

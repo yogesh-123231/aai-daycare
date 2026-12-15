@@ -10,6 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import DesktopMenu from "@/components/layout/DesktopMenu";
 import MobileMenu from "@/components/layout/MobileMenu";
+import HomeLink from "@/components/layout/HomeLink";
 import { site } from "@/data/site";
 
 export default function Navbar() {
@@ -19,9 +20,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-violet/10 bg-white/95 backdrop-blur">
       <div className="wrap flex h-20 items-center justify-between gap-4">
-        <Link href="/" onClick={close} className="shrink-0">
+        <HomeLink onClick={close} className="shrink-0">
           <Image src={site.logo} alt={site.name} width={160} height={64} className="h-14 w-auto" loading="eager" />
-        </Link>
+        </HomeLink>
 
         <DesktopMenu />
 

@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "dahi-handi-at-aai",
+    "title": "Dahi Handi at Aai: a day of colour and courage",
+    "category": "Events",
+    "date": "2026-11-14",
+    "readMinutes": 4,
+    "published": true,
+    "excerpt": "Our children celebrated Dahi Handi with music, teamwork and bright smiles across the courtyard.",
+    "cover": "/images/blog/dahi-handi-at-aai/cover.jpg",
+    "content": [
+      { "type": "p", "text": "Every festival at Aai Day Care is an opportunity for our children to build confidence and share joy with their families." },
+      { "type": "h2", "text": "Celebrating together" },
+      { "type": "quote", "text": "When every child is cheered on, every small step becomes a proud milestone." },
+      { "type": "image", "src": "/images/blog/dahi-handi-at-aai/1.jpg", "alt": "Children celebrating Dahi Handi at Aai Day Care" }
+    ]
+  },
+  {
+    "slug": "handmade-diyas-for-diwali",
+    "title": "Handmade diyas that light up two homes",
+    "category": "Programmes",
+    "date": "2026-10-20",
+    "readMinutes": 3,
+    "published": true,
+    "excerpt": "How our vocational students paint thousands of diyas each season and earn into their own bank accounts.",
+    "cover": "/images/blog/handmade-diyas-for-diwali/cover.jpg",
+    "content": [
+      { "type": "p", "text": "In the weeks before Diwali, our vocational room fills with bright colours, brushes and steady focus." },
+      { "type": "h2", "text": "Skills that earn" },
+      { "type": "p", "text": "Every order placed by families and supporters goes directly into each student's own bank account." }
+    ]
+  }
+]

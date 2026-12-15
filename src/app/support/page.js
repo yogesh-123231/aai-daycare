@@ -3,6 +3,7 @@
  */
 import Image from "next/image";
 import Link from "next/link";
+import { ROUTES } from "@/lib/routes";
 import { FaBookOpen, FaHeart, FaUtensils, FaBus, FaPencilAlt } from "react-icons/fa";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
@@ -183,7 +184,7 @@ export default function SupportPage() {
         {/* Bottom full-width Volunteer card */}
         <Reveal from="up" className="mt-5">
           <Link
-            href="/contact?subject=volunteer#contact-form"
+            href={ROUTES.volunteer}
             className="group grid overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md md:grid-cols-[0.42fr_0.58fr]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-mist md:aspect-auto md:min-h-[12rem]">

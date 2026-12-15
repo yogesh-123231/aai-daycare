@@ -39,12 +39,12 @@ export const admissionData = {
     },
   ],
   afterStepsRow1: [
-    { photo: null, iconKey: "search", caption: "We observe your child" },
-    { photo: null, iconKey: "house", caption: "A visit to the child's home" },
-    { photo: null, iconKey: "clipboard", caption: "Assessment" },
+    { photo: "/images/programmes/admission/i1.jpg", iconKey: "search", caption: "We observe your child" },
+    { photo: "/images/programmes/admission/i2.jpg", iconKey: "house", caption: "A visit to the child's home" },
+    { photo: "/images/programmes/admission/i3.jpg", iconKey: "clipboard", caption: "Assessment" },
   ],
   afterStepsRow2: [
-    { photo: null, iconKey: "book", caption: "An Individual Education Program" },
-    { photo: null, iconKey: "calendar", caption: "Review every 3 months" },
+    { photo: "/images/programmes/admission/i4.jpg", iconKey: "book", caption: "An Individual Education Program" },
+    { photo: "/images/programmes/admission/i5.jpg", iconKey: "calendar", caption: "Review every 3 months" },
   ],
 };

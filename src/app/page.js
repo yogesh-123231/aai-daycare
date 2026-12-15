@@ -12,6 +12,7 @@ import GalleryPreview from "@/components/home/GalleryPreview";
 import Supporters from "@/components/home/Supporters";
 import FaqSection from "@/components/home/FaqSection";
 import LeadershipSection from "@/components/home/LeadershipSection";
+import WelcomeVideoModal from "@/components/home/WelcomeVideoModal";
 
 export default function HomePage() {
   return (
@@ -26,6 +27,7 @@ export default function HomePage() {
       <Supporters />
       <FaqSection />
       <LeadershipSection />
+      <WelcomeVideoModal />
     </>
   );
 }

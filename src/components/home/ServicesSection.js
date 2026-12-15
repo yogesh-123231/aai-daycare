@@ -12,7 +12,7 @@ const services = [
   {
     title: "Training",
     text: "Skills from daily habits to making candles, bags and jewellery.",
-    href: "/programmes",
+    href: "/programmes/training",
     image: "/images/about/journey/image1.jpg",
     offsetClass: "lg:translate-y-0",
     icon: (
@@ -24,7 +24,7 @@ const services = [
   {
     title: "Facilities",
     text: "Classrooms, therapy rooms, a hostel and healthy meals.",
-    href: "/programmes",
+    href: "/programmes/facilities",
     image: "/images/shared/other1.jpg",
     offsetClass: "lg:translate-y-[clamp(1.25rem,2.4vw,2.25rem)]",
     icon: (
@@ -36,7 +36,7 @@ const services = [
   {
     title: "Children's achievement",
     text: "Awards and proud moments of our children.",
-    href: "/gallery",
+    href: "/programmes/achievements",
     image: "/images/shared/annual1.jpg",
     offsetClass: "lg:translate-y-0",
     icon: (
@@ -49,7 +49,7 @@ const services = [
   {
     title: "Join our volunteers",
     text: "Give your time and skills to a child's day.",
-    href: "/support",
+    href: "/support/volunteer",
     image: "/images/shared/teacher1.jpg",
     offsetClass: "lg:translate-y-[clamp(1.25rem,2.4vw,2.25rem)]",
     icon: (

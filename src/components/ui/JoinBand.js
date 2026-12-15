@@ -4,6 +4,7 @@
  * Used in: inner pages above the footer.
  */
 import Link from "next/link";
+import { ROUTES } from "@/lib/routes";
 
 export default function JoinBand({
   heading = "Your support can light the path to independence for a special child",
@@ -32,11 +33,11 @@ export default function JoinBand({
           {text}
         </p>
         <div className="mt-[clamp(1.25rem,2.5vw,2rem)] flex flex-wrap items-center justify-center gap-[clamp(0.75rem,1.2vw,1rem)]">
-          <Link href="/support/donate" className="btn bg-sun text-violet-dark hover:brightness-95">
+          <Link href={ROUTES.donate} className="btn bg-sun text-violet-dark hover:brightness-95">
             Donate now
           </Link>
           <Link
-            href="/contact?subject=volunteer#contact-form"
+            href={ROUTES.volunteer}
             className="btn border border-white/60 text-white hover:bg-white/10"
           >
             Become a volunteer

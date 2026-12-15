@@ -16,17 +16,17 @@ export const metadata = { title: "Products" };
 
 export default function ProductsPage() {
   return (
-    <div className="bg-white">
+    <div className="overflow-x-clip bg-white">
       <PageBanner
         label="Our products"
         title="Made by our children"
         image="/images/shared/diya1.jpg"
       />
 
-      <Section tone="white" className="relative overflow-hidden">
+      <Section tone="white" className="relative">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-[6vw] -top-[4vw] h-[16vw] w-[16vw] rounded-full bg-sun/25"
+          className="pointer-events-none absolute -left-[6vw] top-4 h-[16vw] w-[16vw] rounded-full bg-sun/25"
         />
         <SectionTitle
           title="Handmade with care and pride"

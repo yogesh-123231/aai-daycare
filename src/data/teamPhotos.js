@@ -28,6 +28,6 @@ export const teamFraming = {
 };
 
 export const teamCrop = {
-  "Swati Mahendra Mohite": { top: 8, bottom: 52 },
-  "Vidya Deepak Kharade": { top: 8, bottom: 52 },
+  "Swati Mahendra Mohite": { top: 20, bottom: 62 },
+  "Vidya Deepak Kharade": { top: 25, bottom: 63 },
 };
