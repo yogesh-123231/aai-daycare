@@ -13,7 +13,7 @@ const stats = [
 
 export default function FactsStrip() {
   return (
-    <section className="relative overflow-hidden bg-violet text-white">
+    <section className="relative overflow-hidden bg-violet text-white max-md:overflow-clip">
       {/* Zig-zag top border */}
       <div
         aria-hidden="true"
@@ -70,7 +70,7 @@ export default function FactsStrip() {
       </div>
 
       {/* Wavy bottom edge into bg-mist */}
-      <div className="pointer-events-none absolute -bottom-px left-0 right-0 leading-none">
+      <div className="curve-bottom text-mist" aria-hidden="true">
         <svg
           viewBox="0 0 1440 90"
           fill="none"

@@ -12,7 +12,7 @@ export default function JoinBand({
 }) {
   return (
     <section
-      className="join-band relative overflow-hidden bg-[#51114f] pt-[clamp(3.5rem,7vw,5.5rem)] text-center text-white"
+      className="join-band relative overflow-hidden bg-[#51114f] pt-[clamp(3.5rem,7vw,5.5rem)] text-center text-white max-md:overflow-clip"
       style={{ paddingBottom: "calc(var(--footer-edge) + 48px)" }}
     >
       {/* Decorative circles */}

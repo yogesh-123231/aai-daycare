@@ -70,7 +70,7 @@ export default function AboutJourneyPage() {
       </Section>
 
       {/* Section B: Milestones timeline */}
-      <Section tone="mist">
+      <Section tone="mist" className="overflow-x-clip">
         <SectionTitle title="Milestones" />
 
         <div className="relative mt-[clamp(2.5rem,5vw,4rem)]">

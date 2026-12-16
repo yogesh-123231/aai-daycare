@@ -41,7 +41,7 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-violet/10 bg-mist/60 px-4 py-3 text-sm text-ink outline-none transition focus:border-violet focus:bg-white";
+    "w-full rounded-xl border border-violet/10 bg-mist/60 px-4 py-3 text-base text-ink outline-none transition focus:border-violet focus:bg-white lg:text-sm";
 
   return (
     <form
@@ -74,8 +74,8 @@ export default function ContactForm() {
         className={`${inputClass} mt-3.5`}
       />
 
-      <label className="mt-4 flex items-center gap-2.5 text-xs text-ink/70">
-        <input type="checkbox" required className="h-4 w-4 accent-violet" />
+      <label className="mt-4 flex items-center gap-2.5 text-xs text-ink/70 max-lg:min-h-11">
+        <input type="checkbox" required className="h-4 w-4 shrink-0 accent-violet" />
         <span>By sending this form, you agree to our Privacy Policy.</span>
       </label>
 

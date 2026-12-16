@@ -35,7 +35,7 @@ export default function LeadershipSection() {
     <div>
       {/* Top purple CTA banner */}
       <section
-        className="relative overflow-hidden text-white"
+        className="relative overflow-hidden text-white max-md:overflow-clip"
         style={{
           background:
             "linear-gradient(135deg, var(--color-violet-dark) 0%, var(--color-violet) 70%, #962594 100%)",
@@ -89,8 +89,8 @@ export default function LeadershipSection() {
           </div>
         </div>
 
-        {/* Wavy bottom edge into bg-mist */}
-        <div className="pointer-events-none absolute -bottom-px left-0 right-0 leading-none">
+        {/* Wavy bottom edge into white */}
+        <div className="curve-bottom" aria-hidden="true">
           <svg
             viewBox="0 0 1440 80"
             fill="none"

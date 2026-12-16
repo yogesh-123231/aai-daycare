@@ -53,7 +53,7 @@ export default function AboutGoalsPage() {
       </Section>
 
       {/* Section C: Split promise */}
-      <Section tone="white">
+      <Section tone="white" className="overflow-x-clip">
         <div className="grid items-center gap-[clamp(2rem,5vw,4.5rem)] md:grid-cols-2">
           <Reveal from="left">
             <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl">

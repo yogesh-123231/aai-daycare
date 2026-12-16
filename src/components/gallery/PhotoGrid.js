@@ -38,7 +38,7 @@ function ContainGrid({ photos, label, fit = "cover" }) {
     setIndex((i + photos.length) % photos.length);
     if (!dialog.current.open) dialog.current.showModal();
   };
-  const button = "rounded-full bg-white px-5 py-2 font-semibold text-violet";
+  const button = "rounded-full bg-white px-3 py-2 font-semibold text-violet max-lg:min-h-11 sm:px-5";
   const current = photos[index] ?? photos[0];
 
   return (

@@ -13,7 +13,7 @@ export default function GalleryPreview() {
     <section className="wrap pb-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 className="heading">Days at Aai</h2>
-        <Link href="/gallery" className="font-semibold text-blue underline">See all photos and videos</Link>
+        <Link href="/gallery" className="font-semibold text-blue underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">See all photos and videos</Link>
       </div>
       <Reveal className="mt-8 grid auto-rows-[10rem] grid-cols-2 gap-3 md:auto-rows-[14rem] md:grid-cols-4">
         {gallery.map((g, i) => (

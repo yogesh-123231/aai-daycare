@@ -34,7 +34,7 @@ export default function CountUp({ value, suffix = "", duration = 1400 }) {
 
   return (
     <span ref={ref}>
-      {prefersReducedMotion ? value : display}
+      {prefersReducedMotion && inView ? value : display}
       {suffix}
     </span>
   );

@@ -8,7 +8,7 @@ import Reveal from "@/components/motion/Reveal";
 
 export default function PageBanner({ label, title, image }) {
   return (
-    <section className="relative overflow-hidden bg-violet-dark text-white">
+    <section className="relative overflow-hidden bg-violet-dark text-white max-md:overflow-clip">
       {image && (
         <Image
           src={image}

@@ -53,10 +53,10 @@ export default function Footer() {
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <FooterTitle>{col.title}</FooterTitle>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-5 lg:space-y-3">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="group inline-flex items-center text-white/90 hover:text-sun">
+                    <Link href={l.href} className="group inline-flex items-center text-white/90 hover:text-sun max-lg:min-h-11 max-lg:min-w-11">
                       <span className="h-0.5 w-0 rounded bg-sun transition-all duration-300 group-hover:mr-2 group-hover:w-4" />
                       {l.label}
                     </Link>

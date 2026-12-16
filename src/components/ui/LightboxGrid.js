@@ -65,13 +65,13 @@ export default function LightboxGrid({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-violet-dark p-2 shadow-2xl"
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-violet-dark p-2 shadow-2xl max-lg:max-h-[90svh] max-lg:overflow-y-auto"
           >
             <button
               type="button"
               onClick={() => setActive(null)}
               aria-label="Close lightbox"
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/75"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/75 max-lg:size-11"
             >
               <FiX className="h-5 w-5" />
             </button>
@@ -87,7 +87,7 @@ export default function LightboxGrid({
             </div>
 
             {photos.length > 1 && (
-              <div className="mt-2 flex items-center justify-between px-2 py-1 text-white">
+              <div className="mt-2 flex items-center justify-between px-2 py-1 text-white max-lg:gap-2 max-lg:[&>button]:size-11 max-lg:[&>button]:shrink-0">
                 <button
                   type="button"
                   onClick={() =>

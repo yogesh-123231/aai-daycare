@@ -9,6 +9,7 @@
 import { useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { LuMenu, LuX } from "react-icons/lu";
 import DesktopMenu from "@/components/layout/DesktopMenu";
 import MobileMenu from "@/components/layout/MobileMenu";
 import HomeLink from "@/components/layout/HomeLink";
@@ -34,16 +35,16 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-violet/10 bg-white/95 backdrop-blur">
-      <div className="wrap flex h-20 items-center justify-between gap-4">
+      <div className="wrap flex h-20 items-center justify-between gap-2 lg:gap-4">
         <Suspense
           fallback={
-            <Link href="/" className="shrink-0">
-              <Image src={site.logo} alt={site.name} width={160} height={64} className="h-14 w-auto" loading="eager" />
+            <Link href="/" className="min-w-0 lg:shrink-0">
+              <Image src={site.logo} alt={site.name} width={160} height={64} className="h-14 w-auto max-lg:object-contain" loading="eager" />
             </Link>
           }
         >
-          <HomeLink onClick={close} className="shrink-0">
-            <Image src={site.logo} alt={site.name} width={160} height={64} className="h-14 w-auto" loading="eager" />
+          <HomeLink onClick={close} className="min-w-0 lg:shrink-0">
+            <Image src={site.logo} alt={site.name} width={160} height={64} className="h-14 w-auto max-lg:object-contain" loading="eager" />
           </HomeLink>
         </Suspense>
 
@@ -51,18 +52,19 @@ export default function Navbar() {
           <DesktopMenu />
         </Suspense>
 
-        <div className="flex items-center gap-2">
-          <Link href="/support/donate" onClick={close} className="btn-primary px-5! py-2!">
+        <div className="flex shrink-0 items-center gap-2">
+          <Link href="/support/donate" onClick={close} className="btn-primary px-5! py-2! max-lg:min-h-11">
             Donate
           </Link>
           <button
             type="button"
             onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="rounded-lg border border-violet/30 px-3 py-2 font-semibold text-violet lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-violet/30 text-violet lg:hidden"
           >
-            {open ? "Close" : "Menu"}
+            {open ? <LuX size={24} aria-hidden="true" /> : <LuMenu size={24} aria-hidden="true" />}
           </button>
         </div>
       </div>

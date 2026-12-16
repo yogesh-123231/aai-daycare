@@ -5,8 +5,10 @@
  */
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import PhotoGrid from "@/components/gallery/PhotoGrid";
+import VideoGrid from "@/components/gallery/VideoGrid";
 import {
   eventsPhotos,
   activitiesPhotos,
@@ -33,6 +35,21 @@ export default function GalleryClient() {
   const searchParams = useSearchParams();
   const rawFilter = searchParams.get("filter") || "all";
   const active = filters.some((f) => f.key === rawFilter) ? rawFilter : "all";
+  const activePill = useRef(null);
+
+  useEffect(() => {
+    const pill = activePill.current;
+    const row = pill.parentElement;
+    const revealActive = () => {
+      if (row.scrollWidth > row.clientWidth) {
+        row.scrollLeft = pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2;
+      }
+    };
+    const observer = new ResizeObserver(revealActive);
+    observer.observe(row);
+    observer.observe(pill);
+    return () => observer.disconnect();
+  }, [active]);
 
   const selectFilter = (key) => {
     const target = key === "all" ? "/gallery" : `/gallery?filter=${key}`;
@@ -56,16 +73,17 @@ export default function GalleryClient() {
   return (
     <div>
       {/* Filter pill bar */}
-      <div className="-mx-2 flex items-center gap-2.5 overflow-x-auto px-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center">
+      <div className="relative -mx-2 flex items-center gap-2.5 overflow-x-auto px-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center">
         {filters.map((f) => {
           const isActive = active === f.key;
           return (
             <button
               key={f.key}
+              ref={isActive ? activePill : null}
               type="button"
               aria-pressed={isActive}
               onClick={() => selectFilter(f.key)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold transition ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold transition max-lg:min-h-11 ${
                 isActive
                   ? "border-violet bg-violet text-white shadow-sm"
                   : "border-violet/25 bg-white text-violet-dark hover:border-violet hover:bg-mist"
@@ -97,25 +115,7 @@ export default function GalleryClient() {
           {active === "all" && (
             <h3 className="heading mb-6 text-center">Videos</h3>
           )}
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {youtubeIds.map((id, i) => (
-              <li
-                key={id}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-violet/10"
-              >
-                <div className="relative aspect-video w-full">
-                  <iframe
-                    title={`Aai Day Care video ${i + 1}`}
-                    src={`https://www.youtube-nocookie.com/embed/${id}`}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <VideoGrid youtube={youtubeIds} />
         </div>
       )}
     </div>

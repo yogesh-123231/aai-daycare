@@ -108,7 +108,7 @@ export default function TestimonialsVideo() {
                 {current.quote}
               </p>
 
-              <div className="mt-[clamp(1.25rem,2vw,1.75rem)] flex items-center justify-between gap-4 border-t border-violet/10 pt-[clamp(1rem,1.6vw,1.35rem)]">
+              <div className="mt-[clamp(1.25rem,2vw,1.75rem)] flex items-center justify-between gap-4 border-t border-violet/10 pt-[clamp(1rem,1.6vw,1.35rem)] max-sm:flex-wrap">
                 <div className="flex items-center gap-[clamp(0.75rem,1.2vw,1rem)]">
                   <span className="flex h-[clamp(2.5rem,3.2vw,3rem)] w-[clamp(2.5rem,3.2vw,3rem)] shrink-0 items-center justify-center rounded-full bg-violet font-display text-[clamp(0.85rem,0.95vw,0.95rem)] font-bold text-white">
                     {current.initials}
@@ -123,7 +123,7 @@ export default function TestimonialsVideo() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-[clamp(0.4rem,0.7vw,0.6rem)]">
+                <div className="flex items-center gap-[clamp(0.4rem,0.7vw,0.6rem)] max-lg:[&>button]:size-11">
                   <button
                     type="button"
                     onClick={handlePrev}
@@ -147,7 +147,7 @@ export default function TestimonialsVideo() {
 
           {/* Initials selector row */}
           <div className="mt-[clamp(1.5rem,2.6vw,2.25rem)] flex flex-wrap items-center gap-[clamp(0.65rem,1.1vw,1rem)]">
-            <div className="flex items-center -space-x-[0.4vw]">
+            <div className="flex items-center max-lg:gap-1 max-lg:[&>button]:size-11 lg:-space-x-[0.4vw]">
               {reviews.map((r, i) => (
                 <button
                   key={r.initials}

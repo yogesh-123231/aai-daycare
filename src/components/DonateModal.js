@@ -58,7 +58,7 @@ export default function DonateModal() {
             exit={{ opacity: 0, scale: 0.92, y: 16 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="relative grid w-full max-w-[clamp(20rem,58vw,50rem)] overflow-hidden rounded-[clamp(1.25rem,2vw,1.75rem)] bg-white shadow-2xl md:grid-cols-[1.1fr_0.9fr]"
+            className="relative grid max-h-[calc(100svh-2*clamp(1rem,3vw,2rem))] w-full max-w-[clamp(20rem,58vw,50rem)] auto-rows-max overflow-y-auto overscroll-contain rounded-[clamp(1.25rem,2vw,1.75rem)] bg-white shadow-2xl md:grid-cols-[1.1fr_0.9fr]"
           >
             {/* Left: Bank transfer details */}
             <div className="p-[clamp(1.5rem,3vw,2.75rem)]">
@@ -108,7 +108,7 @@ export default function DonateModal() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close donation popup"
-                className="absolute right-[clamp(0.75rem,1.4vw,1.15rem)] top-[clamp(0.75rem,1.4vw,1.15rem)] flex h-8 w-8 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/15"
+                className="absolute right-[clamp(0.75rem,1.4vw,1.15rem)] top-[clamp(0.75rem,1.4vw,1.15rem)] z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/15 max-lg:size-11"
               >
                 ×
               </button>

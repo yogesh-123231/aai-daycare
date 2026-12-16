@@ -97,7 +97,7 @@ export default function ContactPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-violet">
                 Follow us
               </p>
-              <div className="mt-2 flex items-center gap-2.5">
+              <div className="mt-2 flex items-center gap-2.5 max-lg:[&>a]:size-11">
                 <Link
                   href={site.youtube}
                   target="_blank"

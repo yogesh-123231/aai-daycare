@@ -72,7 +72,7 @@ export default function Hero() {
       onBlur={() => setIsFocused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative h-[calc(100svh-5rem)] w-full overflow-hidden bg-violet-dark text-white outline-none"
+      className="relative h-[calc(100svh-5rem)] w-full overflow-hidden bg-violet-dark text-white outline-none max-lg:min-h-[26rem]"
     >
       {/* Photo: top on phone (fading down), 34%-100% on desktop (fading left) */}
       <div
@@ -155,7 +155,7 @@ export default function Hero() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-[clamp(1.75rem,3.5svh,2.5rem)] flex flex-wrap items-center gap-[clamp(0.75rem,1.4vw,1.25rem)]">
+          <div className="mt-[clamp(1.75rem,3.5svh,2.5rem)] flex flex-wrap items-center gap-[clamp(0.75rem,1.4vw,1.25rem)] max-lg:[&>a]:inline-flex max-lg:[&>a]:min-h-11 max-lg:[&>a]:items-center">
             <Link
               href="/support/donate"
               className="btn bg-sun px-[clamp(1.2rem,2vw,1.75rem)] py-[clamp(0.55rem,1svh,0.8rem)] text-[clamp(0.88rem,0.95vw,1rem)] font-bold text-violet-dark hover:brightness-95"
@@ -172,7 +172,7 @@ export default function Hero() {
         </div>
 
         {/* Bottom-left controls */}
-        <div className="mt-[clamp(1.25rem,3svh,2.25rem)] flex items-center gap-[clamp(0.6rem,1vw,0.9rem)] md:absolute md:bottom-[clamp(1.25rem,3svh,2.25rem)] md:left-5 md:mt-0">
+        <div className="mt-[clamp(1.25rem,3svh,2.25rem)] flex items-center gap-2 max-lg:[&>button]:size-11 md:absolute md:bottom-[clamp(1.25rem,3svh,2.25rem)] md:left-5 md:mt-0 lg:gap-[clamp(0.6rem,1vw,0.9rem)]">
           <button
             type="button"
             onClick={prev}
@@ -182,7 +182,7 @@ export default function Hero() {
             <FiArrowLeft className="h-4 w-4" />
           </button>
 
-          <div className="flex items-center gap-[clamp(0.3rem,0.5vw,0.45rem)]">
+          <div className="flex items-center lg:gap-[clamp(0.3rem,0.5vw,0.45rem)]">
             {heroSlides.map((s, i) => {
               const isCurrent = active === i;
               return (
@@ -191,21 +191,23 @@ export default function Hero() {
                   type="button"
                   onClick={() => setActive(i)}
                   aria-label={`Go to slide ${i + 1}`}
-                  className="relative h-[0.22rem] w-[clamp(1.25rem,2.2vw,2rem)] overflow-hidden rounded-full bg-white/30"
+                  className="grid place-items-center max-lg:size-11"
                 >
-                  {isCurrent && (
-                    <motion.span
-                      key={`bar-${active}-${autoPlayActive}`}
-                      initial={{ scaleX: autoPlayActive ? 0 : 1 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{
-                        duration: autoPlayActive ? DURATION_MS / 1000 : 0,
-                        ease: "linear",
-                      }}
-                      style={{ transformOrigin: "left" }}
-                      className="absolute inset-0 bg-sun"
-                    />
-                  )}
+                  <span className="relative h-[0.22rem] w-[clamp(1.25rem,2.2vw,2rem)] overflow-hidden rounded-full bg-white/30">
+                    {isCurrent && (
+                      <motion.span
+                        key={`bar-${active}-${autoPlayActive}`}
+                        initial={{ scaleX: autoPlayActive ? 0 : 1 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{
+                          duration: autoPlayActive ? DURATION_MS / 1000 : 0,
+                          ease: "linear",
+                        }}
+                        style={{ transformOrigin: "left" }}
+                        className="absolute inset-0 bg-sun"
+                      />
+                    )}
+                  </span>
                 </button>
               );
             })}

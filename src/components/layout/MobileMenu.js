@@ -24,7 +24,7 @@ export default function MobileMenu({ open, onNavigate }) {
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          className="overflow-hidden border-t border-violet/10 bg-white lg:hidden"
+          className="absolute inset-x-0 top-full overflow-hidden border-t border-violet/10 bg-white lg:hidden"
         >
           <div className="wrap max-h-[calc(100dvh-5rem)] overflow-y-auto py-2">
             {mainNav.map((item) => {
@@ -51,7 +51,7 @@ export default function MobileMenu({ open, onNavigate }) {
                       aria-expanded={isOpen}
                       aria-label={`Expand ${item.label} menu`}
                       onClick={() => setExpanded(isOpen ? null : item.href)}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg text-violet-dark hover:bg-mist"
+                      className="flex size-11 items-center justify-center rounded-lg text-violet-dark hover:bg-mist"
                     >
                       <FiChevronDown
                         className={`h-5 w-5 transition-transform ${isOpen ? "rotate-180" : ""}`}
@@ -66,7 +66,7 @@ export default function MobileMenu({ open, onNavigate }) {
                           key={child.href}
                           href={child.href}
                           onClick={onNavigate}
-                          className={`py-2 ${
+                          className={`min-h-11 py-2 ${
                             pathname === child.href ? "font-semibold text-violet" : ""
                           }`}
                         >
