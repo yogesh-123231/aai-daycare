@@ -92,6 +92,26 @@ function WelcomePlayer({ onClose }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!muted) return;
+
+    const controller = new AbortController();
+    const unmute = () => {
+      const video = videoRef.current;
+      if (!video) return;
+
+      controller.abort();
+      video.muted = false;
+      setMuted(video.muted);
+    };
+
+    for (const event of ["pointerup", "touchend", "keydown"]) {
+      window.addEventListener(event, unmute, { signal: controller.signal });
+    }
+
+    return () => controller.abort();
+  }, [muted]);
+
   const handleClose = (event) => {
     event.preventDefault();
     videoRef.current?.pause();
