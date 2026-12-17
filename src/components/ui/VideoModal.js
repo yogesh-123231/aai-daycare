@@ -7,6 +7,8 @@
 import { useEffect, useRef } from "react";
 import { FiX } from "react-icons/fi";
 import { parseVideo } from "@/lib/video";
+import ResponsiveEmbed from "@/components/ui/ResponsiveEmbed";
+import YouTubePlayer from "@/components/ui/YouTubePlayer";
 
 export default function VideoModal({ title, link, onClose }) {
   const video = parseVideo(link);
@@ -37,8 +39,21 @@ export default function VideoModal({ title, link, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative aspect-video max-h-[90svh] w-full max-w-[min(92vw,960px,160svh)] overflow-hidden rounded-2xl bg-black shadow-2xl"
+        className="relative w-[min(92vw,960px,160svh)] overflow-hidden rounded-2xl bg-black shadow-2xl"
       >
+        {video.type === "youtube" ? (
+          <YouTubePlayer link={video.id} title={title} autoPlay />
+        ) : (
+          <ResponsiveEmbed>
+            <video
+              src={video.src}
+              controls
+              autoPlay
+              playsInline
+              className="object-contain bg-black"
+            />
+          </ResponsiveEmbed>
+        )}
         <button
           type="button"
           onClick={onClose}
@@ -47,24 +62,6 @@ export default function VideoModal({ title, link, onClose }) {
         >
           <FiX className="h-5 w-5" />
         </button>
-
-        {video.type === "youtube" ? (
-          <iframe
-            title={title || "YouTube video"}
-            src={video.embedUrl}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full border-0"
-          />
-        ) : (
-          <video
-            src={video.src}
-            controls
-            autoPlay
-            playsInline
-            className="absolute inset-0 h-full w-full"
-          />
-        )}
       </div>
     </dialog>
   );

@@ -12,13 +12,14 @@ import VideoModal from "@/components/ui/VideoModal";
 
 export default function PlayButton({
   videoKey,
+  video,
   className = "",
   ariaLabel,
   children,
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
-  const entry = videos[videoKey];
+  const entry = video ?? videos[videoKey];
   const parsed = parseVideo(entry?.link || "");
   const isDisabled = !parsed;
 
@@ -32,6 +33,7 @@ export default function PlayButton({
       <button
         ref={triggerRef}
         type="button"
+        aria-haspopup="dialog"
         disabled={isDisabled}
         title={isDisabled ? "Video coming soon" : entry?.title}
         aria-label={ariaLabel || entry?.title || "Play video"}

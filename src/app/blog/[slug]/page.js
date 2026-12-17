@@ -8,14 +8,21 @@ import { notFound } from "next/navigation";
 import BlogPost from "@/components/blog/BlogPost";
 import JoinBand from "@/components/ui/JoinBand";
 import { getPost, getAdjacentPosts } from "@/lib/blog";
+import { site } from "@/data/site";
+
+const blogRobots = {
+  index: site.showBlogInMenu,
+  follow: site.showBlogInMenu,
+};
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Story not found" };
+  if (!post) return { title: "Story not found", robots: blogRobots };
   return {
     title: post.title,
     description: post.excerpt,
+    robots: blogRobots,
   };
 }
 

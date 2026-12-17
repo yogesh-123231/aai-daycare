@@ -40,7 +40,7 @@ export const mainNav = [
     ],
   },
   { label: "Gallery", href: "/gallery" },
-  { label: "Blog", href: "/blog" },
+  ...(site.showBlogInMenu ? [{ label: "Blog", href: "/blog" }] : []),
   { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
 ];
@@ -53,7 +53,7 @@ export const footerColumns = [
       { label: "About us", href: "/about" },
       { label: "Programmes", href: "/programmes" },
       { label: "Gallery", href: "/gallery" },
-      { label: "Blog", href: "/blog" },
+      ...(site.showBlogInMenu ? [{ label: "Blog", href: "/blog" }] : []),
       { label: "Contact us", href: "/contact" },
     ],
   },

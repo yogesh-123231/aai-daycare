@@ -8,6 +8,7 @@ import { FaFacebookF, FaYoutube, FaInstagram } from "react-icons/fa";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import JoinBand from "@/components/ui/JoinBand";
+import ResponsiveEmbed from "@/components/ui/ResponsiveEmbed";
 import ContactForm from "@/components/contact/ContactForm";
 import { site } from "@/data/site";
 import { telLink } from "@/lib/links";
@@ -143,18 +144,23 @@ export default function ContactPage() {
         />
         <h2 className="heading">How to find us</h2>
 
-        <div className="relative mt-6 overflow-hidden rounded-3xl bg-white shadow-md">
-          <iframe
-            title="Aai Day Care Sanstha Location"
-            src="https://www.google.com/maps?q=Aai+Day+Care+Sanstha+Pen+Raigad&output=embed"
-            className="h-[clamp(16rem,28vw,24rem)] w-full border-0"
-            loading="lazy"
-          />
+        <div className="mt-6">
+          <ResponsiveEmbed
+            aspectRatio="4 / 3"
+            className="md:aspect-auto md:h-[420px]"
+          >
+            <iframe
+              title="Aai Day Care location map"
+              src="https://www.google.com/maps?q=Aai+Day+Care+Sanstha+Pen+Raigad&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </ResponsiveEmbed>
           <a
             href="https://maps.google.com/?q=Aai+Day+Care+Sanstha+Pen+Raigad"
             target="_blank"
             rel="noreferrer"
-            className="btn absolute bottom-4 left-4 bg-sun text-sm font-bold text-violet-dark shadow-md hover:brightness-95"
+            className="btn mt-4 bg-sun text-sm font-bold text-violet-dark shadow-md hover:brightness-95"
           >
             Open in Google Maps
           </a>

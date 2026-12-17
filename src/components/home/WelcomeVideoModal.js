@@ -57,7 +57,7 @@ export default function WelcomeVideoModal() {
 // Keep the focus trap and scroll lock until the exit animation finishes.
 function WelcomePlayer({ onClose }) {
   const prefersReducedMotion = useReducedMotion();
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const videoRef = useRef(null);
   const dialogRef = useRef(null);
 
@@ -70,6 +70,46 @@ function WelcomePlayer({ onClose }) {
     return () => {
       document.body.style.overflow = prevOverflow;
       dialog.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    let active = true;
+
+    async function playWithSound(video) {
+      try {
+        await video.play();
+      } catch (error) {
+        if (!active || error?.name === "AbortError") return;
+        if (error?.name !== "NotAllowedError") {
+          console.error("Welcome video playback failed.", error);
+          return;
+        }
+
+        video.muted = true;
+        setMuted(true);
+        try {
+          await video.play();
+        } catch (fallbackError) {
+          if (active && fallbackError?.name !== "AbortError") {
+            console.error("Muted welcome video playback failed.", fallbackError);
+          }
+        }
+      }
+    }
+
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      video.muted = false;
+      setMuted(false);
+      return playWithSound(video);
+    });
+
+    return () => {
+      active = false;
+      video.pause();
     };
   }, []);
 
@@ -138,11 +178,9 @@ function WelcomePlayer({ onClose }) {
             poster={welcomeVideo.poster || undefined}
             controls
             playsInline
-            autoPlay
-            muted={muted}
             preload="metadata"
             onError={handleClose}
-            className="absolute inset-0 h-full w-full"
+            className="absolute inset-0 h-full w-full object-contain bg-black"
           />
 
           {muted && (
