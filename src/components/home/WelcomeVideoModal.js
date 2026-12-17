@@ -36,7 +36,7 @@ export default function WelcomeVideoModal() {
 // Keep the focus trap and scroll lock until the exit animation finishes.
 function WelcomePlayer({ onClose }) {
   const prefersReducedMotion = useReducedMotion();
-  const [muted, setMuted] = useState(false);
+  const [needsPlay, setNeedsPlay] = useState(false);
   const videoRef = useRef(null);
   const dialogRef = useRef(null);
 
@@ -67,22 +67,13 @@ function WelcomePlayer({ onClose }) {
           return;
         }
 
-        video.muted = true;
-        setMuted(true);
-        try {
-          await video.play();
-        } catch (fallbackError) {
-          if (active && fallbackError?.name !== "AbortError") {
-            console.error("Muted welcome video playback failed.", fallbackError);
-          }
-        }
+        setNeedsPlay(true);
       }
     }
 
     void Promise.resolve().then(() => {
       if (!active) return;
       video.muted = false;
-      setMuted(false);
       return playWithSound(video);
     });
 
@@ -92,37 +83,24 @@ function WelcomePlayer({ onClose }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!muted) return;
-
-    const controller = new AbortController();
-    const unmute = () => {
-      const video = videoRef.current;
-      if (!video) return;
-
-      controller.abort();
-      video.muted = false;
-      setMuted(video.muted);
-    };
-
-    for (const event of ["pointerup", "touchend", "keydown"]) {
-      window.addEventListener(event, unmute, { signal: controller.signal });
-    }
-
-    return () => controller.abort();
-  }, [muted]);
-
   const handleClose = (event) => {
     event.preventDefault();
     videoRef.current?.pause();
     onClose();
   };
 
-  const handleUnmute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = false;
+  const handlePlay = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = false;
+    try {
+      await video.play();
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        console.error("Welcome video playback failed.", error);
+      }
     }
-    setMuted(false);
   };
 
   return (
@@ -178,18 +156,19 @@ function WelcomePlayer({ onClose }) {
             controls
             playsInline
             preload="metadata"
+            onPlaying={() => setNeedsPlay(false)}
             onError={handleClose}
             className="absolute inset-0 h-full w-full object-contain bg-black"
           />
 
-          {muted && (
+          {needsPlay && (
             <button
               type="button"
-              onClick={handleUnmute}
-              className="absolute bottom-14 left-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-sun px-4 py-2 text-xs font-bold text-violet-dark shadow-lg transition hover:brightness-95"
+              onClick={handlePlay}
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap inline-flex min-h-11 items-center gap-2 rounded-full bg-sun px-4 py-2 text-xs font-bold text-violet-dark shadow-lg transition hover:brightness-95"
             >
               <FiVolume2 className="h-4 w-4" aria-hidden="true" />
-              <span>Tap to unmute</span>
+              <span>Play with sound</span>
             </button>
           )}
         </div>
