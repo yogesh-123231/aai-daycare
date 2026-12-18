@@ -36,7 +36,7 @@ export default function WelcomeVideoModal() {
 // Keep the focus trap and scroll lock until the exit animation finishes.
 function WelcomePlayer({ onClose }) {
   const prefersReducedMotion = useReducedMotion();
-  const [needsPlay, setNeedsPlay] = useState(false);
+  const [needsSound, setNeedsSound] = useState(false);
   const videoRef = useRef(null);
   const dialogRef = useRef(null);
 
@@ -67,7 +67,15 @@ function WelcomePlayer({ onClose }) {
           return;
         }
 
-        setNeedsPlay(true);
+        video.muted = true;
+        setNeedsSound(true);
+        try {
+          await video.play();
+        } catch (fallbackError) {
+          if (active && fallbackError?.name !== "AbortError") {
+            console.error("Muted autoplay failed.", fallbackError);
+          }
+        }
       }
     }
 
@@ -82,6 +90,23 @@ function WelcomePlayer({ onClose }) {
       video.pause();
     };
   }, []);
+
+  useEffect(() => {
+    if (!needsSound) return;
+    const controller = new AbortController();
+    const enableSound = (event) => {
+      if (event.key === "Escape") return;
+      if (event.target.closest?.("button") && (!event.key || ["Enter", " "].includes(event.key))) return;
+      const video = videoRef.current;
+      if (!video || video.paused) return;
+      video.muted = false;
+    };
+
+    for (const type of ["pointerup", "touchend", "keydown"]) {
+      window.addEventListener(type, enableSound, { signal: controller.signal });
+    }
+    return () => controller.abort();
+  }, [needsSound]);
 
   const handleClose = (event) => {
     event.preventDefault();
@@ -156,12 +181,19 @@ function WelcomePlayer({ onClose }) {
             controls
             playsInline
             preload="metadata"
-            onPlaying={() => setNeedsPlay(false)}
+            onPlaying={(event) => {
+              if (!event.currentTarget.muted) setNeedsSound(false);
+            }}
+            onVolumeChange={(event) => {
+              if (!event.currentTarget.muted && !event.currentTarget.paused) {
+                setNeedsSound(false);
+              }
+            }}
             onError={handleClose}
             className="absolute inset-0 h-full w-full object-contain bg-black"
           />
 
-          {needsPlay && (
+          {needsSound && (
             <button
               type="button"
               onClick={handlePlay}
