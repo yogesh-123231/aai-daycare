@@ -9,6 +9,10 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { limits, validateContact } from "@/lib/contact";
 
+const endpoint = "https://api.web3forms.com/submit";
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+const failureMessage = "Something went wrong while sending your message. Please try again.";
+
 export default function ContactForm() {
   const searchParams = useSearchParams();
   const isVolunteer = searchParams.get("subject") === "volunteer";
@@ -28,19 +32,33 @@ export default function ContactForm() {
     e.preventDefault();
     if (sending.current) return;
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    const validation = validateContact(data);
-    if (validation.error) {
-      setError(validation.error);
+    const { fields, error: validationError } = validateContact(data);
+    if (validationError || !accessKey) {
+      setError(validationError || failureMessage);
       return;
     }
+    const subject = fields.subject || "General enquiry";
+    // Let the browser set the multipart boundary. An unchecked honeypot is omitted.
+    const body = new FormData();
+    body.set("access_key", accessKey);
+    body.set("from_name", "Aai Daycare Website");
+    body.set("subject", "New Website Enquiry - Aai Daycare | " + subject);
+    body.set("replyto", fields.email);
+    body.set("name", fields.name);
+    body.set("email", fields.email);
+    body.set("phone", fields.phone);
+    body.set("Enquiry subject", subject);
+    body.set("message", fields.message);
+    body.set("Privacy policy accepted", "Yes");
     sending.current = true;
     setPending(true);
     setError("");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: { Accept: "application/json" },
+        redirect: "error",
+        body,
         signal: AbortSignal.timeout(18000),
       });
       if (!response.ok || (await response.json()).success !== true) {
@@ -48,7 +66,7 @@ export default function ContactForm() {
       }
       setSent(true);
     } catch {
-      setError("Something went wrong while sending your message. Please try again.");
+      setError(failureMessage);
     } finally {
       sending.current = false;
       setPending(false);
@@ -80,7 +98,7 @@ export default function ContactForm() {
       id="contact-form"
       ref={formRef}
       method="post"
-      action="/api/contact"
+      action={endpoint}
       aria-busy={pending}
       onSubmit={handleSubmit}
       className="rounded-3xl border border-violet/10 bg-white p-[clamp(1.5rem,3vw,2.5rem)] shadow-xl"
