@@ -9,7 +9,7 @@ export default function NumberedCard({ number, title, text, horizontal = false }
         horizontal ? "flex items-start gap-[clamp(0.9rem,1.5vw,1.25rem)]" : ""
       }`}
     >
-      <span className="inline-flex h-[clamp(2.25rem,2.8vw,2.6rem)] w-[clamp(2.25rem,2.8vw,2.6rem)] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-[clamp(0.9rem,1vw,1rem)] font-bold text-white shadow-xs">
+      <span className="inline-flex h-[clamp(2.25rem,2.8vw,2.6rem)] w-[clamp(2.25rem,2.8vw,2.6rem)] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-[14px] font-bold text-white shadow-xs">
         {number}
       </span>
       <div className={horizontal ? "" : "mt-[clamp(0.75rem,1.2vw,1rem)]"}>

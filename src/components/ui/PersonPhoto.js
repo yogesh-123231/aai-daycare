@@ -26,11 +26,11 @@ export default function PersonPhoto({ photo, name, role }) {
 
       {/* Overlapping violet name tag */}
       <div className="relative z-10 mx-[clamp(0.75rem,1.5vw,1.25rem)] -mt-[clamp(1.75rem,3vw,2.5rem)] rounded-2xl bg-violet px-[clamp(1rem,1.8vw,1.5rem)] py-[clamp(0.75rem,1.2vw,1rem)] text-white shadow-lg">
-        <p className="font-display text-[clamp(1rem,1.25vw,1.2rem)] font-bold leading-snug">
+        <p className="font-display text-[14px] font-bold leading-snug">
           {name}
         </p>
         {role && (
-          <p className="mt-[0.15vw] text-[clamp(0.78rem,0.88vw,0.88rem)] text-white/85">
+          <p className="mt-[0.15vw] text-[14px] text-white/85">
             {role}
           </p>
         )}

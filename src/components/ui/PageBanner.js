@@ -45,7 +45,7 @@ export default function PageBanner({ label, title, image }) {
       <div className="wrap relative z-10 pt-[clamp(2rem,4vw,3.25rem)] pb-[clamp(3rem,5.5vw,4.5rem)] text-center">
         <Reveal from="none">
           {label && (
-            <p className="text-[clamp(0.75rem,0.9vw,0.9rem)] font-bold uppercase tracking-widest text-sun">
+            <p className="text-[14px] font-bold uppercase tracking-widest text-sun">
               {label}
             </p>
           )}

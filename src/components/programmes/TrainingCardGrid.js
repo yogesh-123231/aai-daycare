@@ -27,14 +27,14 @@ export default function TrainingCardGrid({ items = [] }) {
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
               )}
-              <span className="absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-base font-bold text-white shadow-md">
+              <span className="absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-[14px] font-bold text-white shadow-md">
                 {item.number}
               </span>
             </div>
 
             {/* Bottom white panel */}
             <div className="absolute inset-x-0 bottom-0 flex h-[210px] flex-col justify-center bg-white px-6 py-5 transition-[height] duration-500 ease-[cubic-bezier(.4,0,.2,1)] motion-reduce:transition-none sm:h-[118px] sm:group-hover:h-[210px] sm:group-focus-within:h-[210px]">
-              <span className="w-fit rounded-full bg-sun px-3 py-0.5 text-xs font-bold text-violet-dark">
+              <span className="w-fit rounded-full bg-sun px-3 py-0.5 text-[14px] font-bold text-violet-dark">
                 {item.tag}
               </span>
               <h3 className="mt-2 font-display text-[25px] font-bold leading-tight text-[#3E0F40] transition-colors group-hover:text-violet">

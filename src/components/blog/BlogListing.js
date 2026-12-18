@@ -40,7 +40,7 @@ export default function BlogListing({ posts = [], categories = [] }) {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActive(cat)}
-                className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+                className={`rounded-full px-5 py-2 text-[14px] font-semibold transition ${
                   isActive
                     ? "bg-violet text-white shadow-sm"
                     : "bg-mist text-violet-dark hover:bg-violet/15"

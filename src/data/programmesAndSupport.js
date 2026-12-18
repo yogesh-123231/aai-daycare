@@ -10,11 +10,11 @@ export const supportersData = {
   text: "At Aai Day Care Centre, our supporters are the backbone of our mission to nurture and empower special children. Their unwavering encouragement, time, resources, and belief in our vision have helped us create a safe, loving, and stimulating environment for every child who walks through our doors. Whether through volunteering, advocacy, donations, or simply spreading awareness, our supporters play a vital role in every achievement and milestone our children reach. It is their kindness, commitment, and compassion that inspire us every day to continue making a difference in the lives of these bright and beautiful children.",
   items: [
     { name: "HIKAL Ltd", sub: "Belapur, Navi Mumbai", logo: `/images/shared/hikal.png` },
-    { name: "JSW Steel Ltd", sub: "Pen, Dist. Raigad", logo: `/images/shared/jsw-steel-ltd.jpg` },
-    { name: "Uttam Galva Steel Ltd", sub: "Corporate supporter", logo: `/images/shared/hikal.png` },
+    { name: "JSW Steel Ltd", sub: "Pen, Dist. Raigad", logo: `/images/shared/jsw-steel-ltd.png` },
+    { name: "Uttam Galva Steel Ltd", sub: "Corporate supporter", logo: `/images/shared/1631341387721.png` },
     { name: "Reliance Industries Ltd", sub: "Thane", logo: `/images/shared/rl.png` },
     { name: "Camlin Ltd", sub: "Mumbai", logo: `/images/shared/camlin-kokuyo-logo.png` },
-    { name: "Navjeevan Global Health Center", sub: "Healthcare supporter", logo: `/images/shared/jsw-steel-ltd.jpg` },
+    { name: "Navjeevan Global Health Center", sub: "Healthcare supporter", logo: `/images/support/supporters/navjeevan-global-heart-centre-borivali-east-mumbai-general-physician-doctors-3b6hw9u.png` },
   ],
 };
 

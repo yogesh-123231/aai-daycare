@@ -117,7 +117,7 @@ export default function TestimonialsVideo() {
                     <p className="font-display text-[clamp(0.95rem,1.05vw,1.08rem)] font-bold text-violet-dark">
                       {current.author}
                     </p>
-                    <span className="mt-[0.2vw] inline-block rounded-full bg-sun px-[clamp(0.6rem,0.9vw,0.8rem)] py-[0.12vw] text-[clamp(0.68rem,0.78vw,0.78rem)] font-bold text-violet-dark">
+                    <span className="mt-[0.2vw] inline-block rounded-full bg-sun px-[clamp(0.6rem,0.9vw,0.8rem)] py-[0.12vw] text-[14px] font-bold text-violet-dark">
                       {current.role}
                     </span>
                   </div>

@@ -31,7 +31,7 @@ export default function FactsStrip() {
       />
       <div className="wrap pt-[clamp(3rem,6vw,5rem)] pb-[clamp(5rem,9vw,7.5rem)] text-center">
         <Reveal>
-          <h2 className="font-display fs-44 font-extrabold leading-tight text-white">
+          <h2 className="font-display text-[44px] font-extrabold leading-tight text-white">
             Measuring Smiles, Growth, and Success Together
           </h2>
           <p className="mt-[clamp(0.4rem,0.8vw,0.65rem)] fs-16 font-bold uppercase tracking-widest text-white/85">
@@ -50,7 +50,7 @@ export default function FactsStrip() {
             {stats.map((s, i) => (
               <li key={s.label}>
                 <Reveal delay={i * 0.08} className="flex flex-col items-center">
-                  <p className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-extrabold leading-none text-white">
+                  <p className="font-display text-[44px] font-extrabold leading-[clamp(1.75rem,2.8vw,2.5rem)] text-white">
                     {s.value}
                   </p>
                   <span

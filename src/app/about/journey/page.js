@@ -58,7 +58,7 @@ export default function AboutJourneyPage() {
           </Reveal>
 
           <Reveal from="right">
-            <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-xs font-bold text-violet-dark">
+            <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
               {journeyData.intro.tag}
             </span>
             <h2 className="heading mt-3">{journeyData.intro.title}</h2>
@@ -91,14 +91,14 @@ export default function AboutJourneyPage() {
                     />
                   )}
                   {/* Numbered node */}
-                  <span className="absolute left-0 top-6 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-sm font-bold text-white shadow-md md:left-1/2 md:-translate-x-1/2">
+                  <span className="absolute left-0 top-6 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet font-display text-[14px] font-bold text-white shadow-md md:left-1/2 md:-translate-x-1/2">
                     {m.number}
                   </span>
 
                   <div className={isLeft ? "md:pr-6" : "md:col-start-2 md:pl-6"}>
                     <Reveal from={isLeft ? "left" : "right"}>
                       <div className="rounded-2xl border border-violet/10 bg-white p-[clamp(1.25rem,2vw,1.75rem)] shadow-sm">
-                        <span className="inline-block rounded-full bg-sun px-3 py-0.5 text-xs font-bold text-violet-dark">
+                        <span className="inline-block rounded-full bg-sun px-3 py-0.5 text-[14px] font-bold text-violet-dark">
                           {m.tag}
                         </span>
                         <h3 className="mt-2 font-display text-[clamp(1.1rem,1.3vw,1.25rem)] font-bold text-violet-dark">

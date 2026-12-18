@@ -126,7 +126,7 @@ export default function DonateModal() {
                 />
               </div>
 
-              <div className="relative z-10 mt-[clamp(0.9rem,1.6vw,1.25rem)] rounded-full bg-white/15 px-[clamp(0.9rem,1.5vw,1.25rem)] py-[clamp(0.35rem,0.6vw,0.5rem)] text-[clamp(0.78rem,0.9vw,0.9rem)] font-semibold">
+              <div className="relative z-10 mt-[clamp(0.9rem,1.6vw,1.25rem)] rounded-full bg-white/15 px-[clamp(0.9rem,1.5vw,1.25rem)] py-[clamp(0.35rem,0.6vw,0.5rem)] text-[14px] font-semibold">
                 <span className="text-white/75">UPI </span>
                 <span className="font-bold text-sun">336845975@cnrb</span>
               </div>

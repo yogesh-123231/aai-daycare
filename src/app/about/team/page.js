@@ -107,7 +107,7 @@ export default function AboutTeamPage() {
                   <h3 className="mt-4 font-display text-xl font-bold text-violet-dark">
                     {person.name}
                   </h3>
-                  <p className="mt-1 text-sm font-semibold text-blue">{person.role}</p>
+                  <p className="mt-1 text-[14px] font-semibold text-blue">{person.role}</p>
                 </Reveal>
               </li>
             );
@@ -166,7 +166,7 @@ export default function AboutTeamPage() {
                       )}
                     </div>
                   </div>
-                  <p className="mt-4 text-xs font-medium text-ink/65">{person.role}</p>
+                  <p className="mt-4 text-[14px] font-medium text-ink/65">{person.role}</p>
                   <h3 className="mt-0.5 font-display text-base font-bold text-ink">
                     {person.name}
                   </h3>

@@ -13,9 +13,9 @@ import Reveal from "@/components/motion/Reveal";
 export const metadata = { title: "Programmes" };
 
 const highlights = [
-  { num: "6", title: "class levels", sub: "from pre-primary to vocational work" },
-  { num: "1", title: "Individual Education Program", sub: "made for every child" },
-  { num: "3", title: "months", sub: "between each review" },
+  { num: "6", title: "Class Levels", sub: "From pre-primary to vocational work" },
+  { num: "1", title: "Individual Education Program", sub: "Made for every child" },
+  { num: "3", title: "Months", sub: "Between each review" },
 ];
 
 const cards = [
@@ -73,7 +73,7 @@ export default function ProgrammesPage() {
           text="Each child joins a class that suits their age and ability, and moves forward at their own pace. Every child has an Individual Education Program, reviewed every three months."
         />
 
-        <ul className="mt-[clamp(2rem,4vw,3rem)] grid gap-4 md:grid-cols-3">
+        <ul className="mt-[clamp(2rem,4vw,3rem)] grid auto-rows-fr gap-4 md:grid-cols-3">
           {highlights.map((h) => (
             <li
               key={h.title}
@@ -83,10 +83,10 @@ export default function ProgrammesPage() {
                 {h.num}
               </span>
               <div>
-                <p className="font-display text-base font-bold text-violet-dark">
+                <p className="font-display text-[18px] font-bold text-violet-dark">
                   {h.title}
                 </p>
-                <p className="text-xs text-ink/70">{h.sub}</p>
+                <p className="text-[14px] text-ink/70">{h.sub}</p>
               </div>
             </li>
           ))}

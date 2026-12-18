@@ -9,7 +9,6 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import JoinBand from "@/components/ui/JoinBand";
 import Reveal from "@/components/motion/Reveal";
 import { supportersData } from "@/data/programmesAndSupport";
-import { findBlockPhoto } from "@/lib/blockPhoto";
 
 export const metadata = { title: "Our supporters" };
 
@@ -32,7 +31,7 @@ export default function SupportSupportersPage() {
           className="pointer-events-none absolute right-[8%] top-[22%] h-8 w-8 rounded-full bg-sun"
         />
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-sun px-3.5 py-1 fs-14-4 font-bold text-violet-dark">
+          <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
             {supportersData.tag}
           </span>
         </div>
@@ -48,7 +47,7 @@ export default function SupportSupportersPage() {
         />
         <ul className="grid gap-[clamp(1rem,1.8vw,1.5rem)] sm:grid-cols-2 lg:grid-cols-3">
           {supportersData.items.map((item, i) => {
-            const photo = findBlockPhoto("support/supporters", item.name) || item.logo;
+            const photo = item.logo;
             return (
               <li key={item.name}>
                 <Reveal from="up" delay={i * 0.06} className="h-full">
@@ -59,8 +58,8 @@ export default function SupportSupportersPage() {
                           src={photo}
                           alt={item.name}
                           fill
+                          unoptimized
                           loading="lazy"
-                          sizes="176px"
                           className="object-contain"
                         />
                       )}

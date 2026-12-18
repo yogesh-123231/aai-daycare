@@ -42,7 +42,7 @@ export default function GivingWays() {
                   }
                 >
                   {isFeatured && (
-                    <span className="mb-[clamp(0.75rem,1.2vw,1rem)] inline-block w-fit rounded-full bg-sun px-[clamp(0.75rem,1.1vw,1rem)] py-[clamp(0.2rem,0.35vw,0.3rem)] text-[clamp(0.72rem,0.8vw,0.82rem)] font-bold text-violet-dark">
+                    <span className="mb-[clamp(0.75rem,1.2vw,1rem)] inline-block w-fit rounded-full bg-sun px-[clamp(0.75rem,1.1vw,1rem)] py-[clamp(0.2rem,0.35vw,0.3rem)] text-[14px] font-bold text-violet-dark">
                       Most impact
                     </span>
                   )}

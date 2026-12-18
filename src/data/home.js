@@ -61,13 +61,6 @@ export const gallery = [
   { alt: "Annual function performance", image: `/images/shared/annual2.jpg` },
 ];
 
-export const supporters = [
-  { name: "HIKAL", image: `/images/shared/hikal.png` },
-  { name: "JSW Steel", image: `/images/shared/jsw-steel-ltd.jpg` },
-  { name: "Reliance Industries", image: `/images/shared/rl.png` },
-  { name: "Camlin", image: `/images/shared/camlin-kokuyo-logo.png` },
-];
-
 export const admission = [
   { title: "Call or visit us", text: "We talk about your child and what you hope for." },
   { title: "Bring the reports", text: "Civil Surgeon certificate, psychologist's report and IQ certificate." },

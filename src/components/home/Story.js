@@ -23,7 +23,7 @@ export default function Story() {
                 sizes="(min-width: 768px) 35vw, 90vw"
                 className="object-cover"
               />
-              <span className="absolute bottom-[clamp(0.75rem,1.5vw,1.25rem)] left-[clamp(0.75rem,1.5vw,1.25rem)] rounded-full bg-white/90 px-[clamp(0.75rem,1.2vw,1rem)] py-[clamp(0.25rem,0.4vw,0.35rem)] text-[clamp(0.75rem,0.85vw,0.85rem)] font-semibold text-violet-dark shadow-sm backdrop-blur-xs">
+              <span className="absolute bottom-[clamp(0.75rem,1.5vw,1.25rem)] left-[clamp(0.75rem,1.5vw,1.25rem)] rounded-full bg-white/90 px-[clamp(0.75rem,1.2vw,1rem)] py-[clamp(0.25rem,0.4vw,0.35rem)] text-[14px] font-semibold text-violet-dark shadow-sm backdrop-blur-xs">
                 Swati Mohite with award
               </span>
             </div>
@@ -46,7 +46,7 @@ export default function Story() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="text-[clamp(0.75rem,0.9vw,0.9rem)] font-bold uppercase tracking-widest text-violet">
+          <p className="text-[14px] font-bold uppercase tracking-widest text-violet">
             Our story
           </p>
           <h2 className="heading mt-[clamp(0.5rem,1vw,0.75rem)] text-[clamp(1.85rem,3vw,2.75rem)] leading-[1.15]">

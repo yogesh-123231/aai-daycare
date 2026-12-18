@@ -83,7 +83,7 @@ export default function GalleryClient() {
               type="button"
               aria-pressed={isActive}
               onClick={() => selectFilter(f.key)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold transition max-lg:min-h-11 ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-5 py-2 text-[14px] font-semibold transition max-lg:min-h-11 ${
                 isActive
                   ? "border-violet bg-violet text-white shadow-sm"
                   : "border-violet/25 bg-white text-violet-dark hover:border-violet hover:bg-mist"

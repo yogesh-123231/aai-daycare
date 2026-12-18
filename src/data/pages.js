@@ -64,7 +64,7 @@ export const pageText = {
     "items": [
       [
         "Training",
-        "Six class levels, from pre-primary to vocational work."
+        "Six Class levels, from pre-primary to vocational work."
       ],
       [
         "Facilities",

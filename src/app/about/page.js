@@ -68,7 +68,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal from="right">
-            <span className="inline-block rounded-full bg-sun px-3.5 py-1 fs-14-4 font-bold text-violet-dark">
+            <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
               {aboutData.intro.tag}
             </span>
             <h2 className="heading mt-3">{aboutData.intro.title}</h2>

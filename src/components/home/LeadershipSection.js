@@ -48,7 +48,7 @@ export default function LeadershipSection() {
 
         <div className="mx-auto grid w-full items-center gap-[clamp(2rem,4vw,4rem)] px-[clamp(1.25rem,5vw,4.5rem)] pt-[clamp(3rem,6vw,5rem)] pb-[clamp(4.5rem,8vw,7rem)] md:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <span className="inline-block rounded-full bg-white/15 px-[clamp(0.85rem,1.3vw,1.2rem)] py-[clamp(0.3rem,0.5vw,0.45rem)] fs-14-4 font-medium text-white/95">
+            <span className="inline-block rounded-full bg-white/15 px-[clamp(0.85rem,1.3vw,1.2rem)] py-[clamp(0.3rem,0.5vw,0.45rem)] text-[14px] font-medium text-white/95">
               Together we can build brighter futures
             </span>
             <h2 className="mt-[clamp(0.9rem,1.8vw,1.4rem)] font-display fs-44 font-extrabold leading-[1.1] text-white">
@@ -83,7 +83,7 @@ export default function LeadershipSection() {
               sizes="(min-width: 768px) 40vw, 90vw"
               className="object-cover"
             />
-            <span className="absolute bottom-[clamp(0.5rem,1vw,0.85rem)] left-[clamp(0.75rem,1.4vw,1.15rem)] rounded-full bg-white/90 px-[clamp(0.65rem,1vw,0.9rem)] py-[0.2vw] text-[clamp(0.7rem,0.8vw,0.8rem)] font-semibold text-violet-dark">
+            <span className="absolute bottom-[clamp(0.5rem,1vw,0.85rem)] left-[clamp(0.75rem,1.4vw,1.15rem)] rounded-full bg-white/90 px-[clamp(0.65rem,1vw,0.9rem)] py-[0.2vw] text-[14px] font-semibold text-violet-dark">
               Group photo: children and teachers
             </span>
           </div>
@@ -148,7 +148,7 @@ export default function LeadershipSection() {
                 <h3 className="mt-[clamp(0.9rem,1.5vw,1.25rem)] font-display text-[clamp(1.05rem,1.3vw,1.28rem)] font-bold text-violet-dark">
                   {leader.name}
                 </h3>
-                <span className="mt-[clamp(0.3rem,0.5vw,0.45rem)] inline-block rounded-full bg-white px-[clamp(0.85rem,1.2vw,1.1rem)] py-[clamp(0.2rem,0.35vw,0.3rem)] text-[clamp(0.75rem,0.85vw,0.85rem)] font-medium text-ink/75 shadow-xs">
+                <span className="mt-[clamp(0.3rem,0.5vw,0.45rem)] inline-block rounded-full bg-white px-[clamp(0.85rem,1.2vw,1.1rem)] py-[clamp(0.2rem,0.35vw,0.3rem)] text-[14px] font-medium text-ink/75 shadow-xs">
                   {leader.role}
                 </span>
               </div>
