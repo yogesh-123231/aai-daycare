@@ -1,8 +1,8 @@
 /**
  * Programmes page (URL: /programmes).
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import Image from "next/image";
-import Link from "next/link";
 import { FaGraduationCap, FaHome, FaStar, FaUserCheck } from "react-icons/fa";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
@@ -77,16 +77,16 @@ export default function ProgrammesPage() {
           {highlights.map((h) => (
             <li
               key={h.title}
-              className="flex items-center gap-4 rounded-2xl border border-violet/10 bg-white px-6 py-5 shadow-sm"
+              className="flex items-center gap-4 [overflow-wrap:anywhere] rounded-2xl border border-violet/10 bg-white px-6 py-5 shadow-sm"
             >
               <span className="font-display text-3xl font-extrabold text-violet">
                 {h.num}
               </span>
               <div>
-                <p className="font-display text-[18px] font-bold text-violet-dark">
+                <p className="font-display text-[22px] font-bold text-violet-dark">
                   {h.title}
                 </p>
-                <p className="text-[14px] text-ink/70">{h.sub}</p>
+                <p className="text-[16.5px] text-ink/70">{h.sub}</p>
               </div>
             </li>
           ))}
@@ -107,9 +107,10 @@ export default function ProgrammesPage() {
             return (
               <li key={c.title}>
                 <Reveal from="up" delay={i * 0.06} className="h-full">
-                  <Link
+                  <ScrollCard
+                    as="Link"
                     href={c.href}
-                    className="group block h-full overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                    className="block h-full overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition card-hover:-translate-y-1 card-hover:shadow-md"
                   >
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-mist">
                       <Image
@@ -118,25 +119,25 @@ export default function ProgrammesPage() {
                         fill
                         loading="lazy"
                         sizes="(min-width: 768px) 45vw, 95vw"
-                        className="object-cover transition duration-500 group-hover:scale-105"
+                        className="object-cover transition duration-500 card-child:scale-105"
                       />
                     </div>
                     <div className="relative px-6 pb-6 pt-5">
                       <span className="absolute -top-6 right-6 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue to-violet text-white shadow-md">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <h3 className="font-display text-xl font-bold text-violet-dark">
+                      <h3 className="font-display text-[22px] font-bold text-violet-dark">
                         {c.title}
                       </h3>
-                      <p className="mt-1 text-sm text-ink/75">{c.text}</p>
+                      <p className="mt-1 text-[16.5px] text-ink/75">{c.text}</p>
                       <div className="mt-4 flex items-center justify-between text-sm font-bold text-violet-dark">
                         <span className="underline underline-offset-4">{c.cta}</span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sun text-violet-dark transition group-hover:translate-x-1">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sun text-violet-dark transition card-child:translate-x-1">
                           →
                         </span>
                       </div>
                     </div>
-                  </Link>
+                  </ScrollCard>
                 </Reveal>
               </li>
             );

@@ -20,7 +20,7 @@ export default function BlogFeatured({ post }) {
       </div>
 
       <div>
-        <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+        <span className="info-pill bg-sun font-bold text-violet-dark">
           Latest story
         </span>
         <p className="mt-3 text-xs font-medium text-ink/60">

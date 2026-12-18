@@ -2,6 +2,7 @@
  * Facilities page (URL: /programmes/facilities).
  * Content: src/data/facilities.js
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import {
   LuActivity,
   LuBookOpen,
@@ -54,7 +55,7 @@ export default function ProgrammesFacilitiesPage() {
           className="pointer-events-none absolute right-[8%] top-[22%] h-8 w-8 rounded-full bg-sun"
         />
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+          <span className="info-pill bg-sun font-bold text-violet-dark">
             {facilitiesData.tag}
           </span>
         </div>
@@ -73,7 +74,7 @@ export default function ProgrammesFacilitiesPage() {
           {facilitiesData.items.map((item, i) => (
             <li key={item.title}>
               <Reveal from="up" delay={i * 0.05} className="h-full">
-                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md">
+                <ScrollCard className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md">
                   <PhotoPlaceholder
                     src={item.photo}
                     alt={item.title}
@@ -87,7 +88,7 @@ export default function ProgrammesFacilitiesPage() {
                   <p className="absolute inset-x-4 bottom-4 font-display text-lg font-bold text-white">
                     {item.title}
                   </p>
-                </div>
+                </ScrollCard>
               </Reveal>
             </li>
           ))}

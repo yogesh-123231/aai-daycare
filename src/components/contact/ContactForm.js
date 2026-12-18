@@ -7,12 +7,15 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
+import { limits, validateContact } from "@/lib/contact";
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
   const isVolunteer = searchParams.get("subject") === "volunteer";
   const formRef = useRef(null);
-  const [subject, setSubject] = useState(isVolunteer ? "I want to volunteer" : "");
+  const sending = useRef(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -21,9 +24,35 @@ export default function ContactForm() {
     }
   }, [isVolunteer]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSent(true);
+    if (sending.current) return;
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const validation = validateContact(data);
+    if (validation.error) {
+      setError(validation.error);
+      return;
+    }
+    sending.current = true;
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(18000),
+      });
+      if (!response.ok || (await response.json()).success !== true) {
+        throw new Error("Submission failed");
+      }
+      setSent(true);
+    } catch {
+      setError("Something went wrong while sending your message. Please try again.");
+    } finally {
+      sending.current = false;
+      setPending(false);
+    }
   };
 
   if (sent) {
@@ -32,10 +61,13 @@ export default function ContactForm() {
         id="contact-form"
         className="rounded-3xl border border-violet/10 bg-white p-8 text-center shadow-lg"
       >
-        <p className="font-display text-2xl font-bold text-violet-dark">Message sent</p>
+        <p role="status" tabIndex={-1} ref={(node) => node?.focus()} className="font-display text-2xl font-bold text-violet-dark">Message sent successfully!</p>
         <p className="mt-2 text-ink/80">
           Thank you for reaching out. We will get back to you as soon as possible.
         </p>
+        <button type="button" className="btn-primary mt-5" onClick={() => setSent(false)}>
+          Send another message
+        </button>
       </div>
     );
   }
@@ -47,6 +79,9 @@ export default function ContactForm() {
     <form
       id="contact-form"
       ref={formRef}
+      method="post"
+      action="/api/contact"
+      aria-busy={pending}
       onSubmit={handleSubmit}
       className="rounded-3xl border border-violet/10 bg-white p-[clamp(1.5rem,3vw,2.5rem)] shadow-xl"
     >
@@ -55,32 +90,40 @@ export default function ContactForm() {
         Fill in the form and we will get back to you as soon as possible.
       </p>
 
+      <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
       <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
-        <input type="text" required placeholder="First name*" className={inputClass} />
-        <input type="email" required placeholder="Your email address*" className={inputClass} />
+        <input name="name" maxLength={limits.name} readOnly={pending} type="text" required placeholder="First name*" className={inputClass} />
+        <input name="email" maxLength={limits.email} readOnly={pending} type="email" required placeholder="Your email address*" className={inputClass} />
         <input
           type="text"
           placeholder="Subject"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
+          name="subject"
+          maxLength={limits.subject}
+          readOnly={pending}
+          defaultValue={isVolunteer ? "I want to volunteer" : ""}
           className={inputClass}
         />
-        <input type="tel" required placeholder="Your phone number*" className={inputClass} />
+        <input name="phone" maxLength={limits.phone} readOnly={pending} type="tel" required placeholder="Your phone number*" className={inputClass} />
       </div>
 
       <textarea
+        name="message"
+        maxLength={limits.message}
+        readOnly={pending}
         rows={4}
         placeholder="Message"
         className={`${inputClass} mt-3.5`}
       />
 
       <label className="mt-4 flex items-center gap-2.5 text-xs text-ink/70 max-lg:min-h-11">
-        <input type="checkbox" required className="h-4 w-4 shrink-0 accent-violet" />
+        <input name="consent" disabled={pending} type="checkbox" required className="h-4 w-4 shrink-0 accent-violet" />
         <span>By sending this form, you agree to our Privacy Policy.</span>
       </label>
 
-      <button type="submit" className="btn-primary mt-5">
-        Send message
+      {error && <p role="alert" className="mt-3 text-sm text-violet-dark">{error}</p>}
+      <button type="submit" disabled={pending} className="btn-primary mt-5 disabled:cursor-wait">
+        {pending && <span aria-hidden="true" className="mr-2 size-4 rounded-full border-2 border-white border-r-transparent motion-safe:animate-spin" />}
+        {pending ? "Sending..." : "Send message"}
       </button>
     </form>
   );

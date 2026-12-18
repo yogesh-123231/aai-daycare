@@ -5,6 +5,7 @@
 /* eslint-disable */
 'use client';
 
+import { observeCard } from '@/components/motion/ScrollCard';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -910,8 +911,13 @@ const Masonry = ({
           <div
             key={id}
             ref={node => {
-              if (node) nodes.current.set(id, node);
-              else nodes.current.delete(id);
+              if (!node) return;
+              nodes.current.set(id, node);
+              const cleanup = observeCard(node);
+              return () => {
+                cleanup?.();
+                nodes.current.delete(id);
+              };
             }}
             className={ITEM}
             style={{ width: tile.w, height: tile.h }}

@@ -6,6 +6,7 @@
  */
 "use client";
 
+import ScrollCard from "@/components/motion/ScrollCard";
 import Image from "next/image";
 import { products } from "@/data/home";
 import { site } from "@/data/site";
@@ -43,21 +44,22 @@ export default function ProductShowcase() {
               key={`${p.name}-${i}`}
               className="w-[clamp(15rem,22vw,20rem)] shrink-0"
             >
-              <a
+              <ScrollCard
+                as="a"
                 href={whatsappLink(
                   site.whatsapp,
                   `Hello, I would like to enquire about ${p.name}.`
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative block aspect-[3/3.8] overflow-hidden rounded-[clamp(1rem,1.6vw,1.5rem)] shadow-lg transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+                className="relative block aspect-[3/3.8] overflow-hidden rounded-[clamp(1rem,1.6vw,1.5rem)] shadow-lg transition duration-300 card-hover:-translate-y-1.5 card-hover:shadow-2xl"
               >
                 <Image
                   src={p.image}
                   alt={p.name}
                   fill
                   sizes="(min-width: 1024px) 22vw, 60vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  className="object-cover transition duration-500 card-child:scale-105"
                 />
                 <div
                   aria-hidden="true"
@@ -67,17 +69,17 @@ export default function ProductShowcase() {
                 {/* White sparkling shimmer sweep on hover */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[200%]"
+                  className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-out card-child:translate-x-[200%]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-[12%] top-[12%] text-lg text-white opacity-0 transition duration-300 group-hover:scale-125 group-hover:opacity-100"
+                  className="pointer-events-none absolute right-[12%] top-[12%] text-lg text-white opacity-0 transition duration-300 card-child:scale-125 card-child:opacity-100"
                 >
                   ✦
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-[14%] top-[22%] text-sm text-white opacity-0 transition delay-75 duration-300 group-hover:scale-125 group-hover:opacity-90"
+                  className="pointer-events-none absolute left-[14%] top-[22%] text-sm text-white opacity-0 transition delay-75 duration-300 card-child:scale-125 card-child:opacity-90"
                 >
                   ✦
                 </span>
@@ -86,11 +88,11 @@ export default function ProductShowcase() {
                   <h3 className="font-display text-[clamp(1.15rem,1.4vw,1.4rem)] font-bold leading-snug text-white">
                     {p.name}
                   </h3>
-                  <span className="mt-[clamp(0.65rem,1vw,0.85rem)] inline-block rounded-full bg-sun px-[clamp(0.95rem,1.4vw,1.25rem)] py-[clamp(0.4rem,0.65vw,0.55rem)] text-[clamp(0.78rem,0.88vw,0.88rem)] font-bold text-violet-dark transition group-hover:brightness-95">
+                  <span className="mt-[clamp(0.65rem,1vw,0.85rem)] inline-block rounded-full bg-sun px-[clamp(0.95rem,1.4vw,1.25rem)] py-[clamp(0.4rem,0.65vw,0.55rem)] text-[clamp(0.78rem,0.88vw,0.88rem)] font-bold text-violet-dark transition card-child:brightness-95">
                     Enquire on WhatsApp
                   </span>
                 </div>
-              </a>
+              </ScrollCard>
             </li>
           ))}
         </ul>

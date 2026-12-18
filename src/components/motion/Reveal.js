@@ -9,7 +9,7 @@ import { motion, useReducedMotion } from "motion/react";
 const offsets = {
   up: (d) => ({ x: 0, y: d }),
   down: (d) => ({ x: 0, y: -d }),
-  left: (d) => ({ x: -d, y: 0 }),
+  left: (d) => ({ x: typeof d === "number" ? -d : d, y: 0 }),
   right: (d) => ({ x: d, y: 0 }),
   none: () => ({ x: 0, y: 0 }),
 };
@@ -19,6 +19,7 @@ export default function Reveal({
   children,
   from = "up",
   distance = 28,
+  duration = 0.55,
   delay = 0,
   className = "",
 }) {
@@ -34,7 +35,7 @@ export default function Reveal({
       transition={
         prefersReducedMotion
           ? { duration: 0 }
-          : { duration: 0.55, delay, ease: "easeOut" }
+          : { duration, delay, ease: "easeOut" }
       }
     >
       {children}

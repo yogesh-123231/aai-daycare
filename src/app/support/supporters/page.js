@@ -2,6 +2,7 @@
  * Our supporters page (URL: /support/supporters).
  * Content: src/data/programmesAndSupport.js
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import Image from "next/image";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
@@ -31,7 +32,7 @@ export default function SupportSupportersPage() {
           className="pointer-events-none absolute right-[8%] top-[22%] h-8 w-8 rounded-full bg-sun"
         />
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+          <span className="info-pill bg-sun font-bold text-violet-dark">
             {supportersData.tag}
           </span>
         </div>
@@ -51,7 +52,7 @@ export default function SupportSupportersPage() {
             return (
               <li key={item.name}>
                 <Reveal from="up" delay={i * 0.06} className="h-full">
-                  <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-violet/10 bg-white p-[clamp(1.5rem,2.4vw,2rem)] text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                  <ScrollCard className="flex h-full flex-col items-center justify-center rounded-2xl border border-violet/10 bg-white p-[clamp(1.5rem,2.4vw,2rem)] text-center shadow-sm transition card-hover:-translate-y-1 card-hover:shadow-md">
                     <div className="relative h-24 w-44">
                       {photo && (
                         <Image
@@ -68,7 +69,7 @@ export default function SupportSupportersPage() {
                       {item.name}
                     </h3>
                     <p className="mt-1 text-sm text-ink/70">{item.sub}</p>
-                  </div>
+                  </ScrollCard>
                 </Reveal>
               </li>
             );

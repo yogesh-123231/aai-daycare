@@ -2,9 +2,10 @@
  * IconCard: white card with violet-to-blue gradient icon square, title, and text.
  * Used in: IconCardGrid (src/components/ui/IconCardGrid.js)
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 export default function IconCard({ icon: Icon, title, text }) {
   return (
-    <div className="h-full rounded-2xl border border-violet/15 bg-white p-[clamp(1.25rem,2.2vw,2rem)] shadow-xs transition duration-300 hover:-translate-y-1 hover:shadow-md">
+    <ScrollCard className="h-full rounded-2xl border border-violet/15 bg-white p-[clamp(1.25rem,2.2vw,2rem)] shadow-xs transition duration-300 card-hover:-translate-y-1 card-hover:shadow-md">
       {Icon && (
         <span
           aria-hidden="true"
@@ -19,6 +20,6 @@ export default function IconCard({ icon: Icon, title, text }) {
       <p className="mt-[clamp(0.4rem,0.7vw,0.6rem)] text-[clamp(0.9rem,0.98vw,1rem)] leading-relaxed text-ink/80">
         {text}
       </p>
-    </div>
+    </ScrollCard>
   );
 }

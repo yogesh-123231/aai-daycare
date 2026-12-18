@@ -1,6 +1,7 @@
 /**
  * Contact us page (URL: /contact).
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -168,9 +169,9 @@ export default function ContactPage() {
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {campusPhotos.map((p) => (
-            <div
+            <ScrollCard
               key={p.src}
-              className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-white shadow-sm"
+              className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white shadow-sm"
             >
               <Image
                 src={p.src}
@@ -178,9 +179,9 @@ export default function ContactPage() {
                 fill
                 loading="lazy"
                 sizes="(min-width: 640px) 32vw, 95vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className="object-cover transition duration-500 card-child:scale-105"
               />
-            </div>
+            </ScrollCard>
           ))}
         </div>
       </Section>

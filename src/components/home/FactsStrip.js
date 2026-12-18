@@ -34,7 +34,7 @@ export default function FactsStrip() {
           <h2 className="font-display text-[44px] font-extrabold leading-tight text-white">
             Measuring Smiles, Growth, and Success Together
           </h2>
-          <p className="mt-[clamp(0.4rem,0.8vw,0.65rem)] fs-16 font-bold uppercase tracking-widest text-white/85">
+          <p className="mt-[clamp(0.4rem,0.8vw,0.65rem)] fs-18 font-bold uppercase tracking-widest text-white/85">
             Small steps, big achievements every day.
           </p>
         </Reveal>

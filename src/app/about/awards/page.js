@@ -47,7 +47,7 @@ export default function AboutAwardsPage() {
           className="pointer-events-none absolute left-[6%] top-8 h-10 w-10 rounded-full bg-sun"
         />
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+          <span className="info-pill bg-sun font-bold text-violet-dark">
             Recognition
           </span>
         </div>

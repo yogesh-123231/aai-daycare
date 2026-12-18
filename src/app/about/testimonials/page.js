@@ -1,6 +1,7 @@
 /**
  * Testimonials page (URL: /about/testimonials).
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -99,7 +100,7 @@ export default function AboutTestimonialsPage() {
           className="pointer-events-none absolute right-[8%] top-[22%] h-8 w-8 rounded-full bg-sun"
         />
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+          <span className="info-pill bg-sun font-bold text-violet-dark">
             Real Stories. Real Journeys. Testimonials
           </span>
         </div>
@@ -119,8 +120,9 @@ export default function AboutTestimonialsPage() {
         <div className="grid gap-[clamp(1.25rem,2.4vw,2rem)] md:grid-cols-2">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} from="up" delay={i * 0.06}>
-              <article
-                className={`relative rounded-2xl p-[clamp(1.4rem,2.4vw,2rem)] shadow-md transition hover:rotate-0 hover:shadow-lg ${
+              <ScrollCard
+                as="article"
+                className={`relative rounded-2xl p-[clamp(1.4rem,2.4vw,2rem)] shadow-md transition card-hover:rotate-0 card-hover:shadow-lg ${
                   toneStyles[t.tone]
                 }`}
               >
@@ -147,7 +149,7 @@ export default function AboutTestimonialsPage() {
                 <p className="mt-4 text-[clamp(0.88rem,0.95vw,0.96rem)] leading-relaxed opacity-90">
                   {t.quote}
                 </p>
-              </article>
+              </ScrollCard>
             </Reveal>
           ))}
         </div>

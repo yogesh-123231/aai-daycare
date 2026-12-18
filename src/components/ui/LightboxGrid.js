@@ -4,6 +4,7 @@
  */
 "use client";
 
+import ScrollCard from "@/components/motion/ScrollCard";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
@@ -32,12 +33,13 @@ export default function LightboxGrid({
     <>
       <div className={`grid gap-[clamp(1rem,1.8vw,1.5rem)] ${columns}`}>
         {photos.map((p, i) => (
-          <button
+          <ScrollCard
+            as="button"
             key={`${p.src}-${i}`}
             type="button"
             onClick={() => setActive(i)}
             aria-label={`View ${p.alt}`}
-            className={`group relative overflow-hidden rounded-2xl shadow-md transition hover:-translate-y-1 hover:shadow-xl ${
+            className={`relative overflow-hidden rounded-2xl shadow-md transition card-hover:-translate-y-1 card-hover:shadow-xl ${
               framed ? "bg-white p-[clamp(0.75rem,1.4vw,1.25rem)]" : "bg-mist"
             }`}
           >
@@ -48,10 +50,10 @@ export default function LightboxGrid({
                 fill
                 loading="lazy"
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 95vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className="object-cover transition duration-500 card-child:scale-105"
               />
             </div>
-          </button>
+          </ScrollCard>
         ))}
       </div>
 

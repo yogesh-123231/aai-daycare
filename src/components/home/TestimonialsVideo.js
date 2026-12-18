@@ -117,7 +117,7 @@ export default function TestimonialsVideo() {
                     <p className="font-display text-[clamp(0.95rem,1.05vw,1.08rem)] font-bold text-violet-dark">
                       {current.author}
                     </p>
-                    <span className="mt-[0.2vw] inline-block rounded-full bg-sun px-[clamp(0.6rem,0.9vw,0.8rem)] py-[0.12vw] text-[14px] font-bold text-violet-dark">
+                    <span className="mt-[0.2vw] info-pill bg-sun font-bold text-violet-dark">
                       {current.role}
                     </span>
                   </div>
@@ -147,14 +147,15 @@ export default function TestimonialsVideo() {
 
           {/* Initials selector row */}
           <div className="mt-[clamp(1.5rem,2.6vw,2.25rem)] flex flex-wrap items-center gap-[clamp(0.65rem,1.1vw,1rem)]">
-            <div className="flex items-center max-lg:gap-1 max-lg:[&>button]:size-11 lg:-space-x-[0.4vw]">
+            <div className="flex items-center shrink-0 max-lg:-space-x-1.5 max-lg:[&>button]:size-11 lg:-space-x-[0.4vw]">
               {reviews.map((r, i) => (
                 <button
                   key={r.initials}
                   type="button"
                   onClick={() => setActive(i)}
+                  aria-pressed={active === i}
                   aria-label={`Select story by ${r.author}`}
-                  className={`flex h-[clamp(2.2rem,2.8vw,2.65rem)] w-[clamp(2.2rem,2.8vw,2.65rem)] items-center justify-center rounded-full border-2 border-white font-display text-[clamp(0.72rem,0.82vw,0.82rem)] font-bold transition ${
+                  className={`flex shrink-0 h-[clamp(2.2rem,2.8vw,2.65rem)] w-[clamp(2.2rem,2.8vw,2.65rem)] items-center justify-center rounded-full border-2 border-white font-display text-[clamp(0.72rem,0.82vw,0.82rem)] font-bold transition ${
                     active === i
                       ? "z-10 scale-110 bg-violet text-white shadow-md"
                       : "bg-violet/15 text-violet-dark hover:bg-violet/30"
@@ -174,14 +175,14 @@ export default function TestimonialsVideo() {
         <PlayButton
           videoKey="home-testimonial"
           ariaLabel="Watch a day at Aai"
-          className="group relative mx-auto block aspect-[4/4.2] w-full max-w-[clamp(20rem,34vw,30rem)] overflow-hidden rounded-bl-[clamp(1.25rem,2vw,2rem)] rounded-br-[clamp(1.25rem,2vw,2rem)] rounded-tl-[clamp(5rem,10vw,8.5rem)] rounded-tr-[clamp(1.25rem,2vw,2rem)] text-left shadow-2xl"
+          className="scroll-card group relative mx-auto block aspect-[4/4.2] w-full max-w-[clamp(20rem,34vw,30rem)] overflow-hidden rounded-bl-[clamp(1.25rem,2vw,2rem)] rounded-br-[clamp(1.25rem,2vw,2rem)] rounded-tl-[clamp(5rem,10vw,8.5rem)] rounded-tr-[clamp(1.25rem,2vw,2rem)] text-left shadow-2xl"
         >
           <Image
             src={images.hero}
             alt="Children at the annual function"
             fill
             sizes="(min-width: 1024px) 40vw, 90vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition duration-500 card-child:scale-105"
           />
           <div
             aria-hidden="true"
@@ -192,7 +193,7 @@ export default function TestimonialsVideo() {
             Children at the annual function
           </p>
 
-          <span className="absolute left-1/2 top-1/2 flex h-[clamp(3.5rem,5vw,4.75rem)] w-[clamp(3.5rem,5vw,4.75rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-violet-dark shadow-xl transition group-hover:scale-110">
+          <span className="absolute left-1/2 top-1/2 flex h-[clamp(3.5rem,5vw,4.75rem)] w-[clamp(3.5rem,5vw,4.75rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-violet-dark shadow-xl transition card-child:scale-110">
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"

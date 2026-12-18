@@ -2,6 +2,7 @@
  * Children's achievements page (URL: /programmes/achievements).
  * Content: src/data/achievements.js
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import Image from "next/image";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
@@ -30,7 +31,7 @@ export default function ProgrammesAchievementsPage() {
           className="pointer-events-none absolute right-[8%] top-[22%] h-8 w-8 rounded-full bg-sun"
         />
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+          <span className="info-pill bg-sun font-bold text-violet-dark">
             {achievementsData.tag}
           </span>
         </div>
@@ -49,7 +50,7 @@ export default function ProgrammesAchievementsPage() {
           {achievementsData.articles.map((item, i) => (
             <li key={`${item.stat}-${item.label}`}>
               <Reveal from="up" delay={i * 0.05} className="h-full">
-                <div className="group h-full overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <ScrollCard className="h-full overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition card-hover:-translate-y-1 card-hover:shadow-md">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-mist">
                     <Image
                       src={item.photo}
@@ -57,18 +58,18 @@ export default function ProgrammesAchievementsPage() {
                       fill
                       loading="lazy"
                       sizes="(min-width: 1024px) 30vw, 90vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
+                      className="object-cover transition duration-500 card-child:scale-105"
                     />
                   </div>
                   <div className="p-[clamp(1.1rem,1.8vw,1.5rem)]">
-                    <p className="font-display text-[clamp(1.35rem,2vw,1.75rem)] font-extrabold text-violet-dark">
+                    <p className="font-display text-[22px] font-extrabold text-violet-dark">
                       {item.stat}
                     </p>
-                    <p className="mt-1 text-[clamp(0.88rem,0.95vw,0.98rem)] text-ink/80">
+                    <p className="mt-1 text-[16.5px] text-ink/80">
                       {item.label}
                     </p>
                   </div>
-                </div>
+                </ScrollCard>
               </Reveal>
             </li>
           ))}

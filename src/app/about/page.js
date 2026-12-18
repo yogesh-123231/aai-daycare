@@ -50,7 +50,7 @@ export default function AboutPage() {
               <PlayButton
                 videoKey="about-intro"
                 ariaLabel="Watch video about Aai Day Care"
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl"
+                className="scroll-card group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl"
               >
                 <Image
                   src={aboutData.intro.photo}
@@ -58,9 +58,9 @@ export default function AboutPage() {
                   fill
                   loading="lazy"
                   sizes="(min-width: 768px) 45vw, 95vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  className="object-cover transition duration-500 card-child:scale-105"
                 />
-                <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-violet-dark shadow-xl transition group-hover:scale-110">
+                <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-violet-dark shadow-xl transition card-child:scale-110">
                   <FiPlay className="ml-1 h-7 w-7" />
                 </span>
               </PlayButton>
@@ -68,7 +68,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal from="right">
-            <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+            <span className="info-pill bg-sun font-bold text-violet-dark">
               {aboutData.intro.tag}
             </span>
             <h2 className="heading mt-3">{aboutData.intro.title}</h2>

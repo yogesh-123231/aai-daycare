@@ -4,8 +4,8 @@
  */
 "use client";
 
+import ScrollCard from "@/components/motion/ScrollCard";
 import { useState } from "react";
-import Link from "next/link";
 
 const supportCards = [
   {
@@ -72,16 +72,17 @@ export default function FaqSection() {
 
           <div className="mt-[clamp(1.5rem,3vw,2.5rem)] grid grid-cols-1 gap-[clamp(0.6rem,1.2vw,1rem)] sm:grid-cols-3 lg:grid-cols-1">
             {supportCards.map((card) => (
-              <Link
+              <ScrollCard
+                as="Link"
                 key={card.label}
                 href={card.href}
-                className="flex flex-col items-center justify-center rounded-[clamp(1rem,1.8vw,1.6rem)] bg-white/20 px-[clamp(0.5rem,1vw,1rem)] py-[clamp(1.25rem,2.4vw,2.25rem)] text-center lg:flex-row lg:justify-start lg:gap-4 lg:px-6 lg:py-4 lg:text-left transition hover:-translate-y-1 hover:bg-white/30"
+                className="flex flex-col items-center justify-center rounded-[clamp(1rem,1.8vw,1.6rem)] bg-white/20 px-[clamp(0.5rem,1vw,1rem)] py-[clamp(1.25rem,2.4vw,2.25rem)] text-center lg:flex-row lg:justify-start lg:gap-4 lg:px-6 lg:py-4 lg:text-left transition card-hover:-translate-y-1 card-hover:bg-white/30"
               >
                 {card.icon}
                 <span className="fs-17 mt-[clamp(0.6rem,1.2vw,1rem)] font-bold tracking-wide text-white lg:mt-0">
                   {card.label}
                 </span>
-              </Link>
+              </ScrollCard>
             ))}
           </div>
         </div>

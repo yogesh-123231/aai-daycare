@@ -2,6 +2,7 @@
  * Our journey page (URL: /about/journey).
  * Content: src/data/aboutPages.js
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import {
   LuBookOpen,
   LuBriefcase,
@@ -46,23 +47,23 @@ export default function AboutJourneyPage() {
                 aria-hidden="true"
                 className="absolute -bottom-[clamp(0.75rem,1.5vw,1.25rem)] -left-[clamp(0.75rem,1.5vw,1.25rem)] h-[clamp(5rem,10vw,8rem)] w-[clamp(5rem,10vw,8rem)] rounded-full bg-sun"
               />
-              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl">
+              <ScrollCard className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl">
                 <PhotoPlaceholder
                   src={journeyData.intro.photo}
                   alt={journeyData.intro.imageAlt}
                   icon={LuHeartHandshake}
                   sizes="(min-width: 768px) 45vw, 95vw"
                 />
-              </div>
+              </ScrollCard>
             </div>
           </Reveal>
 
           <Reveal from="right">
-            <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+            <span className="info-pill bg-sun font-bold text-violet-dark">
               {journeyData.intro.tag}
             </span>
             <h2 className="heading mt-3">{journeyData.intro.title}</h2>
-            <p className="mt-4 text-[clamp(0.95rem,1.05vw,1.1rem)] leading-relaxed text-ink/80">
+            <p className="mt-4 fs-18 leading-relaxed text-ink/80">
               {journeyData.intro.text}
             </p>
           </Reveal>
@@ -96,9 +97,14 @@ export default function AboutJourneyPage() {
                   </span>
 
                   <div className={isLeft ? "md:pr-6" : "md:col-start-2 md:pl-6"}>
-                    <Reveal from={isLeft ? "left" : "right"}>
+                    <Reveal
+                      from={isLeft ? "left" : "right"}
+                      distance="var(--slide-x)"
+                      className={isLeft ? "[--slide-x:-32px] md:[--slide-x:-76px]" : "[--slide-x:32px] md:[--slide-x:76px]"}
+                      duration={0.7}
+                    >
                       <div className="rounded-2xl border border-violet/10 bg-white p-[clamp(1.25rem,2vw,1.75rem)] shadow-sm">
-                        <span className="inline-block rounded-full bg-sun px-3 py-0.5 text-[14px] font-bold text-violet-dark">
+                        <span className="info-pill bg-sun font-bold text-violet-dark">
                           {m.tag}
                         </span>
                         <h3 className="mt-2 font-display text-[clamp(1.1rem,1.3vw,1.25rem)] font-bold text-violet-dark">

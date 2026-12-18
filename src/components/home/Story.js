@@ -23,7 +23,7 @@ export default function Story() {
                 sizes="(min-width: 768px) 35vw, 90vw"
                 className="object-cover"
               />
-              <span className="absolute bottom-[clamp(0.75rem,1.5vw,1.25rem)] left-[clamp(0.75rem,1.5vw,1.25rem)] rounded-full bg-white/90 px-[clamp(0.75rem,1.2vw,1rem)] py-[clamp(0.25rem,0.4vw,0.35rem)] text-[14px] font-semibold text-violet-dark shadow-sm backdrop-blur-xs">
+              <span className="absolute bottom-[clamp(0.75rem,1.5vw,1.25rem)] left-[clamp(0.75rem,1.5vw,1.25rem)] info-pill bg-white/90 font-semibold text-violet-dark shadow-sm backdrop-blur-xs">
                 Swati Mohite with award
               </span>
             </div>

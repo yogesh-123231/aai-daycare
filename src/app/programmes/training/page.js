@@ -30,7 +30,7 @@ export default function ProgrammesTrainingPage() {
           className="pointer-events-none absolute right-[8%] top-[22%] h-8 w-8 rounded-full bg-sun"
         />
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+          <span className="info-pill bg-sun font-bold text-violet-dark">
             {trainingData.tag}
           </span>
         </div>

@@ -2,10 +2,11 @@
  * NumberedCard: white rounded card with a blue-to-violet numbered circle badge.
  * Used in: Journey, About Us, Admission, and Goals pages.
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 export default function NumberedCard({ number, title, text, horizontal = false }) {
   return (
-    <div
-      className={`h-full rounded-2xl border border-violet/10 bg-white p-[clamp(1.25rem,2vw,1.75rem)] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md ${
+    <ScrollCard
+      className={`h-full rounded-2xl border border-violet/10 bg-white p-[clamp(1.25rem,2vw,1.75rem)] shadow-sm transition duration-300 card-hover:-translate-y-1 card-hover:shadow-md ${
         horizontal ? "flex items-start gap-[clamp(0.9rem,1.5vw,1.25rem)]" : ""
       }`}
     >
@@ -28,6 +29,6 @@ export default function NumberedCard({ number, title, text, horizontal = false }
           </p>
         )}
       </div>
-    </div>
+    </ScrollCard>
   );
 }

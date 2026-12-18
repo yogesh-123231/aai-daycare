@@ -1,5 +1,6 @@
 "use client";
 
+import ScrollCard from "@/components/motion/ScrollCard";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Masonry from "@/components/gallery/Masonry";
@@ -46,19 +47,20 @@ function ContainGrid({ photos, label, fit = "cover" }) {
       <ul className="grid grid-cols-2 gap-[clamp(0.5rem,1.4vw,1.25rem)] md:grid-cols-3 lg:grid-cols-4">
         {photos.map((src, i) => (
           <li key={src}>
-            <button
+            <ScrollCard
+              as="button"
               type="button"
               onClick={() => show(i)}
-              className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-mist"
+              className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-mist"
             >
               <Image
                 src={src}
                 alt={`${label} photo ${i + 1}`}
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                className={`transition duration-500 group-hover:scale-105 ${fit === "contain" ? "object-contain p-3" : "object-cover"}`}
+                className={`transition duration-500 card-child:scale-105 ${fit === "contain" ? "object-contain p-3" : "object-cover"}`}
               />
-            </button>
+            </ScrollCard>
           </li>
         ))}
       </ul>

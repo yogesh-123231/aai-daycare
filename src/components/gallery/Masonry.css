@@ -111,8 +111,16 @@
   opacity: 1;
 }
 
-.masonry[data-hover='zoom'] .masonry__item:hover .masonry__image {
-  transform: scale(1.07);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .masonry[data-hover='zoom'] .masonry__item:hover .masonry__image {
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .masonry[data-hover='zoom'] .masonry__item[data-scroll-active] .masonry__image {
+    transform: scale(1.07);
+  }
 }
 
 .masonry__caption {

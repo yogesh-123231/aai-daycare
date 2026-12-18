@@ -4,8 +4,8 @@
  */
 "use client";
 
+import ScrollCard from "@/components/motion/ScrollCard";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "motion/react";
 
 const services = [
@@ -99,9 +99,10 @@ export default function ServicesSection() {
                 delay: i * 0.4,
               }}
             >
-              <Link
+              <ScrollCard
+                as="Link"
                 href={s.href}
-                className="group flex h-full flex-col overflow-hidden rounded-t-full rounded-b-[clamp(1rem,1.6vw,1.5rem)] bg-violet text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+                className="flex h-full flex-col overflow-hidden rounded-t-full rounded-b-[clamp(1rem,1.6vw,1.5rem)] bg-violet text-white shadow-lg transition card-hover:-translate-y-1 card-hover:shadow-xl"
               >
                 <div className="relative aspect-[4/3.4] w-full overflow-hidden bg-violet/20">
                   <Image
@@ -109,7 +110,7 @@ export default function ServicesSection() {
                     alt={s.title}
                     fill
                     sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 95vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover transition duration-500 card-child:scale-105"
                   />
                 </div>
 
@@ -129,7 +130,7 @@ export default function ServicesSection() {
                     Read more →
                   </span>
                 </div>
-              </Link>
+              </ScrollCard>
             </motion.div>
           ))}
         </div>

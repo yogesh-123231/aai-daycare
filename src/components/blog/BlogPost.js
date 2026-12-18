@@ -62,7 +62,7 @@ export default function BlogPost({ post, previous, next }) {
 
         {/* Meta row */}
         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink/70">
-          <span className="rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+          <span className="info-pill bg-sun font-bold text-violet-dark">
             {post.category}
           </span>
           <span>{post.date}</span>

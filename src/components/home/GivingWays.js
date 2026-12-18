@@ -3,7 +3,7 @@
  * Used in: src/app/page.js
  * Content: src/data/home.js
  */
-import Link from "next/link";
+import ScrollCard from "@/components/motion/ScrollCard";
 import Reveal from "@/components/motion/Reveal";
 import { giving } from "@/data/home";
 
@@ -33,16 +33,17 @@ export default function GivingWays() {
           return (
             <li key={w.title} className="h-full">
               <Reveal delay={i * 0.08} className="h-full">
-                <Link
+                <ScrollCard
+                  as="Link"
                   href="/support/donate"
                   className={
                     isFeatured
-                      ? "flex h-full flex-col justify-center rounded-[clamp(1rem,1.6vw,1.5rem)] bg-violet p-[clamp(1.5rem,2.4vw,2.25rem)] text-white shadow-xl shadow-violet/25 transition hover:-translate-y-1 lg:-translate-y-[clamp(0.5rem,1vw,0.85rem)]"
-                      : "flex h-full flex-col justify-center rounded-[clamp(1rem,1.6vw,1.5rem)] border border-violet/15 bg-white p-[clamp(1.5rem,2.4vw,2.25rem)] transition hover:-translate-y-1 hover:border-violet hover:bg-mist"
+                      ? "flex h-full flex-col justify-center rounded-[clamp(1rem,1.6vw,1.5rem)] bg-violet p-[clamp(1.5rem,2.4vw,2.25rem)] text-white shadow-xl shadow-violet/25 transition card-hover:-translate-y-1 lg:-translate-y-[clamp(0.5rem,1vw,0.85rem)]"
+                      : "flex h-full flex-col justify-center rounded-[clamp(1rem,1.6vw,1.5rem)] border border-violet/15 bg-white p-[clamp(1.5rem,2.4vw,2.25rem)] transition card-hover:-translate-y-1 card-hover:border-violet card-hover:bg-mist"
                   }
                 >
                   {isFeatured && (
-                    <span className="mb-[clamp(0.75rem,1.2vw,1rem)] inline-block w-fit rounded-full bg-sun px-[clamp(0.75rem,1.1vw,1rem)] py-[clamp(0.2rem,0.35vw,0.3rem)] text-[14px] font-bold text-violet-dark">
+                    <span className="mb-[clamp(0.75rem,1.2vw,1rem)] info-pill bg-sun font-bold text-violet-dark">
                       Most impact
                     </span>
                   )}
@@ -60,7 +61,7 @@ export default function GivingWays() {
                   >
                     {w.text}
                   </p>
-                </Link>
+                </ScrollCard>
               </Reveal>
             </li>
           );

@@ -2,6 +2,7 @@
  * Our goals page (URL: /about/goals).
  * Content: src/data/aboutPages.js
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import { LuBriefcase, LuUsers, LuMegaphone, LuSparkles, LuHeartHandshake } from "@/lib/icons";
 import PageBanner from "@/components/ui/PageBanner";
 import Section from "@/components/ui/Section";
@@ -56,18 +57,18 @@ export default function AboutGoalsPage() {
       <Section tone="white" className="overflow-x-clip">
         <div className="grid items-center gap-[clamp(2rem,5vw,4.5rem)] md:grid-cols-2">
           <Reveal from="left">
-            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl">
+            <ScrollCard className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-mist shadow-xl">
               <PhotoPlaceholder
                 src={goalsData.promise.photo}
                 alt={goalsData.promise.imageAlt}
                 icon={LuHeartHandshake}
                 sizes="(min-width: 768px) 45vw, 95vw"
               />
-            </div>
+            </ScrollCard>
           </Reveal>
 
           <Reveal from="right">
-            <span className="inline-block rounded-full bg-sun px-3.5 py-1 text-[14px] font-bold text-violet-dark">
+            <span className="info-pill bg-sun font-bold text-violet-dark">
               {goalsData.promise.tag}
             </span>
             <h2 className="heading mt-3">{goalsData.promise.title}</h2>

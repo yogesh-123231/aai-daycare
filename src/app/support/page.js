@@ -1,6 +1,7 @@
 /**
  * Support us page (URL: /support).
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
@@ -110,9 +111,10 @@ export default function SupportPage() {
           {/* Right stacked 2 horizontal cards */}
           <div className="grid gap-5">
             <Reveal from="right">
-              <Link
+              <ScrollCard
+                as="Link"
                 href="/support/donors"
-                className="group grid overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:grid-cols-[0.9fr_1.1fr]"
+                className="grid overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition card-hover:-translate-y-1 card-hover:shadow-md sm:grid-cols-[0.9fr_1.1fr]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-mist sm:aspect-auto">
                   <Image
@@ -121,7 +123,7 @@ export default function SupportPage() {
                     fill
                     loading="lazy"
                     sizes="(min-width: 640px) 22vw, 90vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover transition duration-500 card-child:scale-105"
                   />
                 </div>
                 <div className="flex flex-col justify-between p-5">
@@ -140,13 +142,14 @@ export default function SupportPage() {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </ScrollCard>
             </Reveal>
 
             <Reveal from="right" delay={0.08}>
-              <Link
+              <ScrollCard
+                as="Link"
                 href="/support/supporters"
-                className="group grid overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:grid-cols-[0.9fr_1.1fr]"
+                className="grid overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition card-hover:-translate-y-1 card-hover:shadow-md sm:grid-cols-[0.9fr_1.1fr]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-mist sm:aspect-auto">
                   <Image
@@ -155,7 +158,7 @@ export default function SupportPage() {
                     fill
                     loading="lazy"
                     sizes="(min-width: 640px) 22vw, 90vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover transition duration-500 card-child:scale-105"
                   />
                 </div>
                 <div className="flex flex-col justify-between p-5">
@@ -176,16 +179,17 @@ export default function SupportPage() {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </ScrollCard>
             </Reveal>
           </div>
         </div>
 
         {/* Bottom full-width Volunteer card */}
         <Reveal from="up" className="mt-5">
-          <Link
+          <ScrollCard
+            as="Link"
             href={ROUTES.volunteer}
-            className="group grid overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md md:grid-cols-[0.42fr_0.58fr]"
+            className="grid overflow-hidden rounded-2xl border border-violet/10 bg-white shadow-sm transition card-hover:-translate-y-1 card-hover:shadow-md md:grid-cols-[0.42fr_0.58fr]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-mist md:aspect-auto md:min-h-[12rem]">
               <Image
@@ -194,7 +198,7 @@ export default function SupportPage() {
                 fill
                 loading="lazy"
                 sizes="(min-width: 768px) 40vw, 95vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className="object-cover transition duration-500 card-child:scale-105"
               />
             </div>
             <div className="flex flex-col justify-center p-6 md:p-8">
@@ -211,7 +215,7 @@ export default function SupportPage() {
                 </span>
               </div>
             </div>
-          </Link>
+          </ScrollCard>
         </Reveal>
       </Section>
 

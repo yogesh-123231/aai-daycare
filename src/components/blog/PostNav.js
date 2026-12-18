@@ -2,6 +2,7 @@
  * PostNav: Previous / Next story cards on a lavender section + Back to all stories.
  * Used in: src/components/blog/BlogPost.js
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,9 +13,10 @@ export default function PostNav({ previous, next }) {
         <div className="grid gap-5 md:grid-cols-2">
           {/* Previous story (older) */}
           {previous ? (
-            <Link
+            <ScrollCard
+              as="Link"
               href={`/blog/${previous.slug}`}
-              className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition card-hover:-translate-y-0.5 card-hover:shadow-md"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet font-bold text-white">
                 ←
@@ -32,11 +34,11 @@ export default function PostNav({ previous, next }) {
                 <p className="text-xs font-bold uppercase tracking-wider text-ink/50">
                   Previous story
                 </p>
-                <p className="truncate font-display text-base font-bold text-violet-dark group-hover:text-violet">
+                <p className="truncate font-display text-base font-bold text-violet-dark card-child:text-violet">
                   {previous.title}
                 </p>
               </div>
-            </Link>
+            </ScrollCard>
           ) : (
             <div className="flex items-center gap-4 rounded-2xl bg-white/50 p-4 opacity-50">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet/30 font-bold text-white">
@@ -48,15 +50,16 @@ export default function PostNav({ previous, next }) {
 
           {/* Next story (newer) */}
           {next ? (
-            <Link
+            <ScrollCard
+              as="Link"
               href={`/blog/${next.slug}`}
-              className="group flex items-center justify-end gap-4 rounded-2xl bg-white p-4 text-right shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="flex items-center justify-end gap-4 rounded-2xl bg-white p-4 text-right shadow-sm transition card-hover:-translate-y-0.5 card-hover:shadow-md"
             >
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wider text-ink/50">
                   Next story
                 </p>
-                <p className="truncate font-display text-base font-bold text-violet-dark group-hover:text-violet">
+                <p className="truncate font-display text-base font-bold text-violet-dark card-child:text-violet">
                   {next.title}
                 </p>
               </div>
@@ -72,7 +75,7 @@ export default function PostNav({ previous, next }) {
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sun font-bold text-violet-dark">
                 →
               </span>
-            </Link>
+            </ScrollCard>
           ) : (
             <div className="flex items-center justify-end gap-4 rounded-2xl bg-white/50 p-4 text-right opacity-50">
               <p className="text-sm font-semibold text-ink/50">No newer story</p>

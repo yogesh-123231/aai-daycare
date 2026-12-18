@@ -5,7 +5,8 @@
  */
 "use client";
 
-import { useState, useRef } from "react";
+import { observeCard } from "@/components/motion/ScrollCard";
+import { useState, useRef, useEffect } from "react";
 import { videos } from "@/data/videos";
 import { parseVideo } from "@/lib/video";
 import VideoModal from "@/components/ui/VideoModal";
@@ -19,6 +20,9 @@ export default function PlayButton({
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
+  useEffect(() => {
+    if (triggerRef.current.classList.contains("scroll-card")) return observeCard(triggerRef.current);
+  }, []);
   const entry = video ?? videos[videoKey];
   const parsed = parseVideo(entry?.link || "");
   const isDisabled = !parsed;

@@ -2,6 +2,7 @@
  * Admission page (URL: /programmes/admission).
  * Content: src/data/admission.js
  */
+import ScrollCard from "@/components/motion/ScrollCard";
 import {
   LuFileHeart,
   LuBrain,
@@ -105,9 +106,9 @@ export default function ProgrammesAdmissionPage() {
         <SectionTitle title="After admission" />
         <div className="mt-[clamp(2rem,4vw,3rem)] grid gap-[clamp(1rem,1.8vw,1.5rem)] sm:grid-cols-2 lg:grid-cols-3">
           {admissionData.afterStepsRow1.map((item) => (
-            <div
+            <ScrollCard
               key={item.caption}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md"
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md"
             >
               <PhotoPlaceholder
                 src={item.photo}
@@ -122,15 +123,15 @@ export default function ProgrammesAdmissionPage() {
               <p className="absolute inset-x-4 bottom-4 font-display text-lg font-bold text-white">
                 {item.caption}
               </p>
-            </div>
+            </ScrollCard>
           ))}
         </div>
 
         <div className="mx-auto mt-[clamp(1rem,1.8vw,1.5rem)] grid max-w-3xl gap-[clamp(1rem,1.8vw,1.5rem)] sm:grid-cols-2">
           {admissionData.afterStepsRow2.map((item) => (
-            <div
+            <ScrollCard
               key={item.caption}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md"
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-md"
             >
               <PhotoPlaceholder
                 src={item.photo}
@@ -145,7 +146,7 @@ export default function ProgrammesAdmissionPage() {
               <p className="absolute inset-x-4 bottom-4 font-display text-lg font-bold text-white">
                 {item.caption}
               </p>
-            </div>
+            </ScrollCard>
           ))}
         </div>
       </Section>

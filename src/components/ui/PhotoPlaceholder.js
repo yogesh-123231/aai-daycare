@@ -10,7 +10,7 @@ export default function PhotoPlaceholder({
   alt,
   icon: Icon,
   sizes = "(min-width: 768px) 45vw, 95vw",
-  className = "object-cover transition duration-500 group-hover:scale-105",
+  className = "object-cover transition duration-500 card-child:scale-105",
 }) {
   if (src) {
     return (
